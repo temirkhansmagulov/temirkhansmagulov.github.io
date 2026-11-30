@@ -85,6 +85,10 @@ p.body{font-size:15px;margin:0 0 10px}
 .price li{padding:3px 0}
 .price li::before{content:"✓ ";color:var(--red);font-weight:600}
 .price .btn{margin-top:auto;min-height:44px;font-size:14px}
+.intensive{margin-top:10px}
+.intensive ul{columns:2;column-gap:24px}
+@media(max-width:560px){.intensive ul{columns:1}}
+.intensive .btn{align-self:flex-start;padding-left:22px;padding-right:22px}
 .badge{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:500;border-radius:20px;padding:2px 9px;margin-left:6px;vertical-align:middle}
 
 /* Policies */
@@ -237,6 +241,15 @@ footer a{color:inherit}
 <div class="tiles">
 <div class="tile"><span class="k">Recommended</span><b>4 hours a week</b><p>Full lectures and practice: we go through the material together, then solve problems.</p></div>
 <div class="tile"><span class="k">Light</span><b>2 hours a week</b><p>Practice only: you study the material at home from my notes and slides, and lessons are for problems and questions.</p></div>
+</div>
+<h3>Sunday exam intensive</h3>
+<div class="price intensive">
+<span class="name">One-time exam preparation<span class="badge">Before exams</span></span>
+<!-- PLACEHOLDER: intensive price per student -->
+<span class="amt"><span class="ph">____ ₸</span> <small>/ one session</small></span>
+<p class="sub" style="margin:4px 0 0">A single 4-hour session before a midterm or final for a specific course. Pay once, no subscription.</p>
+<ul><li>Sunday, 09:00–13:00 (Astana time), with breaks</li><li>Review of the key exam topics</li><li>A timed mock exam</li><li>Going through the mock together</li><li>Summary sheet and mock exam with solutions</li><li>Paid upfront; full refund if it doesn't run</li></ul>
+<a class="btn outline" href="#contacts">Ask about the next intensive</a>
 </div>
 </section>
 
