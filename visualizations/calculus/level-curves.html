@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Level curves and contour maps · SigmaTau</title>
+<meta name="description" content="Slice a 3D surface z = f(x, y) with horizontal planes and drop the level curves onto the floor as a contour map.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>/*
+VOICE: SigmaTau teaching tool; calm, exact, few words.
+IDEA: a branded lab sheet around a live 3D model.
+PICTURE: the 3D scene (kept in its own dark palette), large, readout in its corner.
+COLOUR and TYPE: SigmaTau black and red on white (white on black at night); Poppins.
+LAYOUT: wordmark and title, scene, then formula and controls; side panel on wide screens.
+*/
+:root{color-scheme:light;--bg:#F2F3F5;--paper:#F2F3F5;--ink:#111111;--mute:#6B7280;--grey:#6B7280;--red:#E63946;--tint:#FDECEE;--line:#D9DCE1;--soft:#ffffff;--deep:#061a33;--card:rgba(10,37,64,.82)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+header{padding:16px max(4vw,16px) 14px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.logo{display:flex;align-items:baseline;gap:8px;font-size:17px;text-decoration:none;color:var(--ink)}
+.logo .sym{font-family:"Times New Roman",serif;font-style:italic;font-weight:700;font-size:24px;line-height:1}.logo .sym sub{color:var(--red);font-size:15px;margin-left:1px}
+.logo b{font-weight:500}.logo i{font-style:normal;font-weight:300;color:var(--red)}
+.tag{background:var(--red);color:#fff;font-size:11px;font-weight:500;padding:3px 9px;border-radius:7px}
+.rbar{width:34px;height:5px;background:var(--red);margin-bottom:8px}
+.mark{font-weight:600;font-size:17px;letter-spacing:-.01em;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.mark .s{color:var(--ink)}.mark .t{color:var(--red)}
+.mark .sym{font-family:"Times New Roman",serif;font-style:italic;font-size:20px;color:var(--ink)}.mark .sym sub{color:var(--red);font-size:13px}
+h1{font-weight:500;font-size:clamp(26px,4vw,40px);line-height:1.08;margin:0 0 6px;text-wrap:balance;letter-spacing:-.02em}
+header p{margin:0;color:var(--mute);max-width:68ch;font-size:14.5px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.stage{position:relative;height:clamp(340px,60vh,720px);background:var(--deep);touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ro{position:absolute;left:10px;top:10px;background:var(--card);color:#f4f8ff;backdrop-filter:blur(6px);border:1px solid rgba(143,211,255,.18);border-radius:10px;padding:8px 11px;font-size:13.5px;line-height:1.45;font-variant-numeric:tabular-nums;pointer-events:none;max-width:calc(100% - 20px)}
+.ro .k{color:#a9bdd6}.ro b{font-weight:600}
+.ro .p{color:#ff5c8a}.ro .s{color:#8fd3ff}.ro .l{color:#c6b3ff}.ro .m{color:#7fe7c4}
+.tools{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.tools button{font:inherit;font-size:13px;color:#f4f8ff;background:var(--card);border:1px solid rgba(143,211,255,.18);border-radius:999px;padding:0 14px;height:36px;cursor:pointer}
+.hint{position:absolute;left:12px;bottom:12px;font-size:12.5px;color:#a9bdd6;pointer-events:none}
+.panel{background:#fff;padding:16px max(4vw,16px) 28px;display:flex;flex-direction:column;gap:16px}.panel>*{flex:none}
+.formula b{color:var(--red)}.svgbox{height:150px;position:relative}.svgbox svg{position:absolute;inset:0;width:100%;height:100%}
+.formula{background:var(--paper);border-left:3px solid var(--red);border-radius:4px 10px 10px 4px;padding:12px 14px;overflow-x:auto;font-size:15px;min-height:52px}
+.formula mjx-container{margin:.2em 0 !important}
+.grp{display:grid;gap:12px}
+.grp h3{margin:4px 0 0;font-size:13px;font-weight:600;color:var(--mute)}
+.ctl{display:grid;gap:6px}
+.lab{display:flex;justify-content:space-between;gap:10px;font-size:14.5px}
+.lab b{font-weight:600;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--red);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.btn,.seg button{font:inherit;font-size:13.5px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block;opacity:.35;box-shadow:0 0 0 1px var(--line)}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--tint)}
+.chip[aria-pressed=true] i{opacity:1}
+.btn{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.btn[aria-pressed=true]{background:transparent;color:var(--red)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.note{color:var(--mute);font-size:14px;margin:0}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1fr) 380px}.stage{height:calc(100vh - 140px);min-height:520px}.panel{max-height:calc(100vh - 140px);overflow-y:auto;border-left:1px solid var(--line)}}
+footer{text-align:center;color:var(--grey);font-size:12px;padding:14px 0 26px;background:var(--paper)}footer a{color:inherit}
+.st-back-wrap{margin-bottom:4px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},startup:{typeset:true}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/lines/LineSegmentsGeometry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/lines/LineGeometry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/lines/LineMaterial.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/lines/LineSegments2.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/lines/Line2.js"></script>
+</head><body>
+<header><div class="top"><a class="logo" href="../" aria-label="All visualizations"><span class="sym">σ<sub>τ</sub></span><span><b>Sigma</b><i>Tau</i></span></a><span class="tag">Multivariable</span></div>
+<div class="rbar"></div><h1>Level curves and contour maps</h1><p>Horizontal planes slice the half-transparent surface at equal steps in height. Each cut is a level curve f(x,y) = c, traced on the surface and dropped onto the floor as the contour map.</p></header>
+<main>
+<div class="stage" id="stage"><div class="ro" id="ro"></div><div class="hint">Drag to rotate · pinch to zoom</div><div class="tools"><button type="button" id="reset">Reset view</button></div></div>
+<div class="panel"><div class="formula" id="fx"></div><div id="ctl" class="grp"></div><p class="note" id="note"></p></div>
+</main>
+<footer>SigmaTau · visualizations · <a href="/">Temirkhan Smagulov</a></footer>
+<script>
+{
+/* Shared 3D core: scene, lines, arrows, surfaces, contours, UI */
+const COL = { sky: 0x8fd3ff, pink: 0xff5c8a, white: 0xffffff, lav: 0xc6b3ff, mint: 0x7fe7c4, sea: 0x0a2540, dim: 0x4d6b8f };
+const CMAP = ['#173f73', '#2f78c4', '#8fd3ff', '#f2f7ff', '#ffa8c0', '#ff5c8a'].map(c => new THREE.Color(c));
+function cmap(t) {
+  t = Math.max(0, Math.min(1, t)) * (CMAP.length - 1);
+  const i = Math.min(CMAP.length - 2, Math.floor(t));
+  return CMAP[i].clone().lerp(CMAP[i + 1], t - i);
+}
+function signColor(v, m) { // diverging: sky (negative) .. white .. pink (positive)
+  const t = Math.max(-1, Math.min(1, v / (m || 1)));
+  return t < 0 ? new THREE.Color(0xf2f7ff).lerp(new THREE.Color(0x3d8fe0), -t) : new THREE.Color(0xf2f7ff).lerp(new THREE.Color(0xff5c8a), t);
+}
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const fmt = (v, d = 3) => (Math.abs(v) < 5e-13 ? 0 : v).toFixed(d).replace(/^-(0\.0+)$/, '$1');
+
+function Lab(el) {
+  const r = new THREE.WebGLRenderer({ antialias: true });
+  r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  r.setClearColor(0x061a33);
+  el.appendChild(r.domElement);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(38, 1, 0.05, 400);
+  cam.up.set(0, 0, 1);
+  const ctl = new THREE.OrbitControls(cam, r.domElement);
+  ctl.enableDamping = true; ctl.dampingFactor = 0.12;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x1b2c44, 0.85));
+  const dl = new THREE.DirectionalLight(0xffffff, 0.75); dl.position.set(6, -4, 12); scene.add(dl);
+  const dl2 = new THREE.DirectionalLight(0x8fd3ff, 0.25); dl2.position.set(-6, 5, -4); scene.add(dl2);
+  const lab = { el, r, scene, cam, ctl, mats: new Set(), ticks: [], w: 1, h: 1 };
+  let home = null;
+  lab.view = (pos, target) => { home = [pos.clone(), target.clone()]; cam.position.copy(pos); ctl.target.copy(target); ctl.update(); };
+  lab.reset = () => home && lab.view(home[0], home[1]);
+  function size() {
+    const w = Math.max(1, el.clientWidth), h = Math.max(1, el.clientHeight);
+    lab.w = w; lab.h = h; r.setSize(w, h, false);
+    cam.aspect = w / h; cam.fov = cam.aspect < 0.95 ? 2 * Math.atan(Math.tan(19 * Math.PI / 180) * 0.95 / cam.aspect) * 180 / Math.PI : 38; cam.updateProjectionMatrix();
+    lab.mats.forEach(m => m.resolution.set(w, h));
+  }
+  const ro = new ResizeObserver(size); ro.observe(el); size();
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    for (const f of lab.ticks) f(dt, now / 1000);
+    ctl.update(); r.render(scene, cam);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  lab.free = obj => {
+    if (!obj) return;
+    obj.traverse(o => {
+      if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose();
+      const ms = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
+      ms.forEach(m => { if (m.userData.shared) return; lab.mats.delete(m); if (m.map) m.map.dispose(); m.dispose(); });
+    });
+    if (obj.parent) obj.parent.remove(obj);
+  };
+  // a named slot holding one object that is rebuilt on demand
+  lab.slot = () => { const g = new THREE.Group(); scene.add(g); g.set = o => { [...g.children].forEach(lab.free); if (o) g.add(o); return o; }; return g; };
+  return lab;
+}
+
+function lineMat(lab, color, width, o = {}) {
+  const m = new THREE.LineMaterial({ color, linewidth: width, transparent: true, opacity: o.opacity ?? 1, depthTest: o.depthTest ?? true, dashed: !!o.dashed, dashSize: o.dash || 0.15, gapSize: o.gap || 0.1 });
+  m.resolution.set(lab.w, lab.h); lab.mats.add(m); return m;
+}
+function polyline(lab, pts, color, width = 3, o = {}) {
+  if (pts.length < 2) return new THREE.Group();
+  const g = new THREE.LineGeometry();
+  g.setPositions(pts.flatMap(p => [p.x, p.y, p.z]));
+  const l = new THREE.Line2(g, lineMat(lab, color, width, o));
+  if (o.dashed) l.computeLineDistances();
+  if (o.order != null) l.renderOrder = o.order;
+  return l;
+}
+function segments(lab, flat, color, width = 2, o = {}) {
+  if (flat.length < 6) return new THREE.Group();
+  const g = new THREE.LineSegmentsGeometry(); g.setPositions(flat);
+  const l = new THREE.LineSegments2(g, lineMat(lab, color, width, o));
+  if (o.dashed) l.computeLineDistances();
+  if (o.order != null) l.renderOrder = o.order;
+  return l;
+}
+
+const _shaft = new THREE.CylinderGeometry(1, 1, 1, 10).translate(0, 0.5, 0); _shaft.userData.shared = true;
+const _cone = new THREE.ConeGeometry(1, 1, 14).translate(0, 0.5, 0); _cone.userData.shared = true;
+const _mcache = {};
+function solidMat(color, o = {}) {
+  const key = color + '|' + (o.opacity ?? 1) + '|' + (o.emissive ?? 0);
+  if (!_mcache[key]) {
+    const m = new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.05, transparent: (o.opacity ?? 1) < 1, opacity: o.opacity ?? 1, emissive: color, emissiveIntensity: o.emissive ?? 0.25 });
+    m.userData.shared = true; _mcache[key] = m;
+  }
+  return _mcache[key];
+}
+function arrow(from, vec, color, r = 0.035, o = {}) {
+  const g = new THREE.Group(); const len = vec.length();
+  if (len < 1e-6) return g;
+  const hl = Math.min(o.head || r * 7, len * 0.45), mat = solidMat(color, o);
+  const s = new THREE.Mesh(_shaft, mat); s.scale.set(r, len - hl, r);
+  const c = new THREE.Mesh(_cone, mat); c.scale.set(r * 2.6, hl, r * 2.6); c.position.y = len - hl;
+  g.add(s, c); g.position.copy(from);
+  g.quaternion.setFromUnitVectors(V3(0, 1, 0), vec.clone().normalize());
+  return g;
+}
+function dot(p, color, r = 0.08) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), solidMat(color, { emissive: 0.4 }));
+  m.position.copy(p); return m;
+}
+
+function label(text, color = '#ffffff', h = 0.34) {
+  const c = document.createElement('canvas'), x = c.getContext('2d'), fs = 64;
+  const font = `600 ${fs}px "Hanken Grotesk", system-ui, sans-serif`;
+  x.font = font; const w = Math.ceil(x.measureText(text).width) + 24;
+  c.width = w; c.height = fs + 24; x.font = font;
+  x.fillStyle = color; x.textBaseline = 'middle'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 8;
+  x.fillText(text, 12, c.height / 2);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
+  s.scale.set(h * c.width / c.height, h, 1); s.renderOrder = 10; return s;
+}
+
+function axes(lab, ext, names = ['x', 'y', 'z'], o = {}) {
+  const g = new THREE.Group(), cols = ['#ff8fae', '#8fd3ff', '#ffffff'];
+  const dirs = [V3(1, 0, 0), V3(0, 1, 0), V3(0, 0, 1)];
+  ext.forEach((e, i) => {
+    if (!e) return;
+    const a = dirs[i].clone().multiplyScalar(e[0]), b = dirs[i].clone().multiplyScalar(e[1]);
+    g.add(polyline(lab, [a, b], 0xa9bdd6, 1.6, { opacity: 0.85 }));
+    g.add(arrow(b, dirs[i].clone().multiplyScalar(0.25), 0xa9bdd6, 0.02, { head: 0.25 }));
+    const l = label(names[i], cols[i], o.lh || 0.36); l.position.copy(b.clone().add(dirs[i].clone().multiplyScalar(0.5))); g.add(l);
+  });
+  return g;
+}
+function grid(lab, x0, x1, y0, y1, step, z = 0, color = 0x24476f) {
+  const f = [];
+  for (let x = Math.ceil(x0 / step) * step; x <= x1 + 1e-9; x += step) f.push(x, y0, z, x, y1, z);
+  for (let y = Math.ceil(y0 / step) * step; y <= y1 + 1e-9; y += step) f.push(x0, y, z, x1, y, z);
+  return segments(lab, f, color, 1, { opacity: 0.7 });
+}
+
+// parametric surface: fn(u,v) -> [x,y,z]; colorFn(x,y,z,u,v) -> THREE.Color
+function paramSurface(fn, u0, u1, v0, v1, nu, nv, colorFn, o = {}) {
+  const pos = [], col = [], idx = [];
+  for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
+    const u = u0 + (u1 - u0) * i / nu, v = v0 + (v1 - v0) * j / nv, p = fn(u, v);
+    pos.push(p[0], p[1], p[2]);
+    const c = colorFn ? colorFn(p[0], p[1], p[2], u, v) : new THREE.Color(0x8fd3ff); col.push(c.r, c.g, c.b);
+  }
+  for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
+    const a = j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1;
+    idx.push(a, b, d, a, d, c);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  const op = o.opacity ?? 1;
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.55, metalness: 0.0, transparent: op < 1, opacity: op, depthWrite: op >= 1 || !!o.depthWrite, emissive: 0x0a1a30, emissiveIntensity: 0.3 });
+  const mesh = new THREE.Mesh(g, m); if (op < 1) mesh.renderOrder = o.order ?? 2; return mesh;
+}
+// wire mesh lines on a parametric surface
+function paramWires(lab, fn, u0, u1, v0, v1, ku, kv, color = 0xffffff, o = {}) {
+  const f = [], N = 60;
+  for (let i = 0; i <= ku; i++) { const u = u0 + (u1 - u0) * i / ku; for (let k = 0; k < N; k++) { const a = fn(u, v0 + (v1 - v0) * k / N), b = fn(u, v0 + (v1 - v0) * (k + 1) / N); f.push(...a, ...b); } }
+  for (let i = 0; i <= kv; i++) { const v = v0 + (v1 - v0) * i / kv; for (let k = 0; k < N; k++) { const a = fn(u0 + (u1 - u0) * k / N, v), b = fn(u0 + (u1 - u0) * (k + 1) / N, v); f.push(...a, ...b); } }
+  return segments(lab, f, color, o.width || 1, { opacity: o.opacity ?? 0.25 });
+}
+function graphSurface(f, x0, x1, y0, y1, n, colorFn, o) {
+  return paramSurface((x, y) => [x, y, f(x, y)], x0, x1, y0, y1, n, n, colorFn, o);
+}
+
+// marching squares: returns flat [x,y,x,y,...] segment endpoints for level c
+function contour(f, x0, x1, y0, y1, n, c) {
+  const hx = (x1 - x0) / n, hy = (y1 - y0) / n, F = [], out = [];
+  for (let j = 0; j <= n; j++) { F[j] = []; for (let i = 0; i <= n; i++) F[j][i] = f(x0 + i * hx, y0 + j * hy) - c; }
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const xa = x0 + i * hx, ya = y0 + j * hy;
+    const v = [F[j][i], F[j][i + 1], F[j + 1][i + 1], F[j + 1][i]];
+    const P = [[xa, ya], [xa + hx, ya], [xa + hx, ya + hy], [xa, ya + hy]];
+    const pts = [];
+    for (let e = 0; e < 4; e++) {
+      const a = v[e], b = v[(e + 1) % 4];
+      if ((a < 0) !== (b < 0)) { const t = a / (a - b), p = P[e], q = P[(e + 1) % 4]; pts.push([p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]); }
+    }
+    if (pts.length === 2) out.push(...pts[0], ...pts[1]);
+    else if (pts.length === 4) {
+      const ctr = (v[0] + v[1] + v[2] + v[3]) / 4;
+      if ((ctr < 0) === (v[0] < 0)) out.push(...pts[0], ...pts[1], ...pts[2], ...pts[3]);
+      else out.push(...pts[0], ...pts[3], ...pts[1], ...pts[2]);
+    }
+  }
+  return out;
+}
+const dfx = (f, x, y, h = 1e-4) => (f(x + h, y) - f(x - h, y)) / (2 * h);
+const dfy = (f, x, y, h = 1e-4) => (f(x, y + h) - f(x, y - h)) / (2 * h);
+function simpson(g, a, b, n = 400) { if (n % 2) n++; const h = (b - a) / n; let s = g(a) + g(b); for (let i = 1; i < n; i++) s += g(a + i * h) * (i % 2 ? 4 : 2); return s * h / 3; }
+function simpson2(f, x0, x1, y0, y1, n = 120) { return simpson(x => simpson(y => f(x, y), y0, y1, n), x0, x1, n); }
+
+/* ---------- UI ---------- */
+const UI = {
+  group(parent, title) { const d = document.createElement('section'); d.className = 'grp'; if (title) { const h = document.createElement('h3'); h.textContent = title; d.appendChild(h); } parent.appendChild(d); return d; },
+  slider(parent, o, on) {
+    const w = document.createElement('label'); w.className = 'ctl';
+    w.innerHTML = `<span class="lab"><span></span><b></b></span><input type="range">`;
+    w.querySelector('.lab span').innerHTML = o.label;
+    const inp = w.querySelector('input'), out = w.querySelector('b');
+    Object.assign(inp, { min: o.min, max: o.max, step: o.step, value: o.value });
+    const f = o.fmt || (v => v);
+    const api = { get value() { return +inp.value; }, set(v, fire = true) { inp.value = v; out.textContent = f(+inp.value); if (fire) on(+inp.value); }, el: inp };
+    inp.addEventListener('input', () => { out.textContent = f(+inp.value); on(+inp.value); });
+    out.textContent = f(+inp.value); parent.appendChild(w); return api;
+  },
+  toggle(parent, text, val, on, sw) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+    b.innerHTML = (sw ? `<i style="background:${sw}"></i>` : '') + text;
+    b.setAttribute('aria-pressed', val);
+    const api = { get value() { return b.getAttribute('aria-pressed') === 'true'; }, set(v) { b.setAttribute('aria-pressed', v); on(v); }, el: b };
+    b.addEventListener('click', () => api.set(!api.value));
+    let row = parent.lastElementChild; if (!row || !row.classList.contains('chips')) { row = document.createElement('div'); row.className = 'chips'; parent.appendChild(row); }
+    row.appendChild(b); return api;
+  },
+  seg(parent, text, opts, val, on) {
+    const w = document.createElement('div'); w.className = 'ctl';
+    if (text) { const s = document.createElement('span'); s.className = 'lab'; s.innerHTML = text; w.appendChild(s); }
+    const row = document.createElement('div'); row.className = 'seg'; row.setAttribute('role', 'group');
+    let cur = val;
+    const btns = opts.map(([v, t]) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = t; b.dataset.v = v; b.addEventListener('click', () => api.set(v)); row.appendChild(b); return b; });
+    const api = { get value() { return cur; }, set(v, fire = true) { cur = v; btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.v == String(v))); if (fire) on(v); }, el: row };
+    api.set(val, false); w.appendChild(row); parent.appendChild(w); return api;
+  },
+  button(parent, text, on) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.innerHTML = text; b.addEventListener('click', on);
+    let row = parent.lastElementChild; if (!row || !row.classList.contains('chips')) { row = document.createElement('div'); row.className = 'chips'; parent.appendChild(row); }
+    row.appendChild(b); return b;
+  }
+};
+function tex(el, s) { el.innerHTML = s; const M = window.MathJax; if (M && M.startup && M.startup.promise) M.startup.promise.then(() => M.typesetPromise([el])).catch(() => {}); }
+// play/pause animator for a slider
+function player(lab, btn, slider, speed, loop = true) {
+  let on = false;
+  const set = v => { on = v; btn.textContent = on ? 'Pause' : 'Play'; btn.setAttribute('aria-pressed', on); };
+  btn.addEventListener('click', () => { if (!on && slider.value >= +slider.el.max - 1e-9 && !loop) slider.set(+slider.el.min); set(!on); });
+  lab.ticks.push(dt => {
+    if (!on) return;
+    const mn = +slider.el.min, mx = +slider.el.max; let v = slider.value + speed * dt * (mx - mn);
+    if (v > mx) { if (loop) v = mn + (v - mx); else { v = mx; set(false); } }
+    slider.set(v);
+  });
+  set(false); return { set };
+}
+
+const lab = Lab(document.getElementById('stage'));
+document.getElementById('reset').onclick = lab.reset;
+const ro = document.getElementById('ro'), fx = document.getElementById('fx'), ctl = document.getElementById('ctl'), note = document.getElementById('note');
+
+const FN = {
+  hills: { f: (x, y) => 2.2 * Math.exp(-((x - 1) ** 2 + (y - 0.6) ** 2) / 1.1) + 1.5 * Math.exp(-((x + 1.2) ** 2 + (y + 1) ** 2) / 0.9) - 1.2 * Math.exp(-((x + 0.8) ** 2 + (y - 1.6) ** 2) / 0.7),
+    tex: 'f(x,y)=2.2e^{-\\frac{(x-1)^2+(y-0.6)^2}{1.1}}+1.5e^{-\\frac{(x+1.2)^2+(y+1)^2}{0.9}}-1.2e^{-\\frac{(x+0.8)^2+(y-1.6)^2}{0.7}}', name: 'Hills' },
+  bowl: { f: (x, y) => (x * x + y * y) / 4, tex: 'f(x,y)=\\dfrac{x^2+y^2}{4}', name: 'Paraboloid' },
+  saddle: { f: (x, y) => (x * x - y * y) / 4, tex: 'f(x,y)=\\dfrac{x^2-y^2}{4}', name: 'Saddle' },
+  ripple: { f: (x, y) => { const r = Math.hypot(x, y); return 2 * Math.cos(1.7 * r) * Math.exp(-0.18 * r * r); }, tex: 'f(x,y)=2\\cos\\!\\big(1.7\\sqrt{x^2+y^2}\\big)\\,e^{-0.18(x^2+y^2)}', name: 'Ripple' },
+};
+const R = 3, N = 90;
+let key = 'hills', step = 0.5, op = 0.5, show = { planes: true, surf: true, floor: true, mesh: true }, hl = null;
+let zmin, zmax, zf;
+[zmin, zmax] = range(FN[key].f);
+
+lab.scene.add(axes(lab, [[-R - 0.4, R + 0.6], [-R - 0.4, R + 0.6], null]));
+const sAx = lab.slot(), sSurf = lab.slot(), sWire = lab.slot(), sPlanes = lab.slot(), sCurves = lab.slot(), sFloor = lab.slot(), sGrid = lab.slot(), sHl = lab.slot();
+
+function range(f) { let a = Infinity, b = -Infinity; for (let i = 0; i <= 60; i++) for (let j = 0; j <= 60; j++) { const z = f(-R + 2 * R * i / 60, -R + 2 * R * j / 60); a = Math.min(a, z); b = Math.max(b, z); } return [a, b]; }
+function levels() { const L = []; for (let c = Math.ceil((zmin + 1e-6) / step) * step; c < zmax - 1e-6; c += step) L.push(+c.toFixed(6)); return L; }
+const lc = c => cmap(0.05 + 0.9 * (c - zmin) / (zmax - zmin || 1));
+
+function buildAll() {
+  const F = FN[key].f;[zmin, zmax] = range(F);
+  zf = Math.min(0, zmin) - 1.0; // floor height for the xy projection
+  const g = new THREE.Group();
+  g.add(polyline(lab, [V3(0, 0, zf), V3(0, 0, zmax + 0.8)], 0xa9bdd6, 1.6, { opacity: .85 }));
+  g.add(arrow(V3(0, 0, zmax + 0.8), V3(0, 0, .25), 0xa9bdd6, .02, { head: .25 }));
+  const zl = label('z', '#ffffff', .36); zl.position.set(0, 0, zmax + 1.3); g.add(zl);
+  const fl = label('xy floor', '#a9bdd6', .26); fl.position.set(R + .2, -R - .2, zf); g.add(fl);
+  sAx.set(g);
+  sGrid.set(grid(lab, -R, R, -R, R, 0.5, zf));
+  sSurf.set(graphSurface(F, -R, R, -R, R, N, (x, y, z) => lc(z).lerp(new THREE.Color(0x0a2540), .25), { opacity: op }));
+  sWire.set(paramWires(lab, (x, y) => [x, y, F(x, y)], -R, R, -R, R, 12, 12, 0xffffff, { opacity: .14 }));
+  buildLevels();
+  vis();
+  const ctr = V3(0, 0, (zf + zmax) / 2), d = 3.4 * R;
+  if (typeof hs !== 'undefined') hs.set(hs.value, false);
+  lab.view(V3(d * .95, -d * 1.05, ctr.z + d * .75), ctr);
+  tex(fx, `\\(${FN[key].tex}\\)<br>\\(\\text{level curve: }\\{(x,y): f(x,y)=c\\},\\quad c = c_0 + k\\,\\Delta c\\)`);
+}
+function buildLevels() {
+  const F = FN[key].f, L = levels();
+  const pg = new THREE.Group(), cg = new THREE.Group(), fg = new THREE.Group();
+  L.forEach(c => {
+    const col = lc(c);
+    const pl = new THREE.Mesh(new THREE.PlaneGeometry(2 * R, 2 * R), new THREE.MeshBasicMaterial({ color: 0x8fd3ff, transparent: true, opacity: .07, side: THREE.DoubleSide, depthWrite: false }));
+    pl.position.z = c; pl.renderOrder = 1; pg.add(pl);
+    pg.add(polyline(lab, [V3(-R, -R, c), V3(R, -R, c), V3(R, R, c), V3(-R, R, c), V3(-R, -R, c)], 0x8fd3ff, 1, { opacity: .35 }));
+    if (L.length <= 14) { const t = label('c = ' + fmt(c, 2), '#' + col.clone().lerp(new THREE.Color(1,1,1),.45).getHexString(), .22); t.position.set(-R - .55, -R, c); pg.add(t); }
+    const seg = contour(F, -R, R, -R, R, N, c), s3 = [], f3 = [];
+    for (let i = 0; i < seg.length; i += 2) { s3.push(seg[i], seg[i + 1], c); f3.push(seg[i], seg[i + 1], zf + .002); }
+    cg.add(segments(lab, s3, col.getHex(), 3.2, { order: 5 }));
+    fg.add(segments(lab, f3, col.getHex(), 2.4));
+  });
+  sPlanes.set(pg); sCurves.set(cg); sFloor.set(fg);
+  ro.innerHTML = `<span class="k">${FN[key].name}</span><br><span class="k">range</span> <b>${fmt(zmin, 2)}</b> to <b>${fmt(zmax, 2)}</b><br><span class="k">Δc</span> <b>${step}</b> · <b>${L.length}</b> <span class="k">levels</span>`;
+  buildHl();
+}
+function buildHl() {
+  if (hl == null) return sHl.set(null);
+  const F = FN[key].f, c = zmin + (zmax - zmin) * hl, g = new THREE.Group();
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(2 * R, 2 * R), new THREE.MeshBasicMaterial({ color: 0xff5c8a, transparent: true, opacity: .14, side: THREE.DoubleSide, depthWrite: false }));
+  pl.position.z = c; pl.renderOrder = 1; g.add(pl);
+  const seg = contour(F, -R, R, -R, R, N, c), s3 = [], f3 = [], d3 = [];
+  for (let i = 0; i < seg.length; i += 2) { s3.push(seg[i], seg[i + 1], c); f3.push(seg[i], seg[i + 1], zf + .004); }
+  for (let i = 0; i < seg.length; i += 24) d3.push(seg[i], seg[i + 1], c, seg[i], seg[i + 1], zf);
+  g.add(segments(lab, s3, 0xff5c8a, 4.5, { order: 6 }), segments(lab, f3, 0xff5c8a, 3.5), segments(lab, d3, 0xff5c8a, 1, { opacity: .35 }));
+  const t = label('c = ' + fmt(c, 2), '#ff5c8a', .28); t.position.set(R + .7, R, c); g.add(t);
+  sHl.set(g);
+}
+function vis() { sPlanes.visible = show.planes; sCurves.visible = show.surf; sFloor.visible = show.floor; sWire.visible = show.mesh; }
+
+UI.seg(ctl, 'Function', Object.entries(FN).map(([k, v]) => [k, v.name]), key, v => { key = v; buildAll(); });
+UI.slider(ctl, { label: 'Height step Δc', min: .25, max: 1, step: .25, value: step }, v => { step = v; buildLevels(); });
+UI.slider(ctl, { label: 'Surface opacity', min: .1, max: 1, step: .05, value: op, fmt: v => Math.round(v * 100) + '%' }, v => { op = v; const m = sSurf.children[0].material; m.opacity = v; m.transparent = v < 1; m.depthWrite = v >= 1; m.needsUpdate = true; });
+const G = UI.group(ctl, 'Show');
+UI.toggle(G, 'Planes', true, v => { show.planes = v; vis(); }, '#8fd3ff');
+UI.toggle(G, 'Curves on surface', true, v => { show.surf = v; vis(); }, '#f2f7ff');
+UI.toggle(G, 'Contour map on floor', true, v => { show.floor = v; vis(); }, '#ffa8c0');
+UI.toggle(G, 'Mesh', true, v => { show.mesh = v; vis(); }, '#a9bdd6');
+const H = UI.group(ctl, 'Sweep one level');
+const hs = UI.slider(H, { label: 'Level c', min: 0, max: 1, step: .001, value: .5, fmt: v => fmt(zmin + (zmax - zmin) * v, 2) }, v => { hl = v; buildHl(); });
+const pb = UI.button(H, 'Play', () => {});
+UI.button(H, 'Hide', () => { hl = null; buildHl(); pl.set(false); });
+const pl = player(lab, pb, hs, .12);
+note.textContent = 'The pink plane sweeps through every height. Where the floor curves bunch together the surface is steep; where they spread out it is flat.';
+buildAll();
+
+}
+</script>
+<script src="../../back.js"></script>
+</body></html>

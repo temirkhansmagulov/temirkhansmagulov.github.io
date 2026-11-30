@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Flux through a surface · SigmaTau</title>
+<meta name="description" content="Colour a surface by F · n, show normals and flowing particles, and compute the flux through hemispheres, caps and disks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>/*
+VOICE: SigmaTau teaching tool; calm, exact, few words.
+IDEA: a branded lab sheet around a live 3D model.
+PICTURE: the 3D scene (kept in its own dark palette), large, readout in its corner.
+COLOUR and TYPE: SigmaTau black and red on white (white on black at night); Poppins.
+LAYOUT: wordmark and title, scene, then formula and controls; side panel on wide screens.
+*/
+:root{color-scheme:light;--bg:#F2F3F5;--paper:#F2F3F5;--ink:#111111;--mute:#6B7280;--grey:#6B7280;--red:#E63946;--tint:#FDECEE;--line:#D9DCE1;--soft:#ffffff;--deep:#061a33;--card:rgba(10,37,64,.82)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+header{padding:16px max(4vw,16px) 14px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.logo{display:flex;align-items:baseline;gap:8px;font-size:17px;text-decoration:none;color:var(--ink)}
+.logo .sym{font-family:"Times New Roman",serif;font-style:italic;font-weight:700;font-size:24px;line-height:1}.logo .sym sub{color:var(--red);font-size:15px;margin-left:1px}
+.logo b{font-weight:500}.logo i{font-style:normal;font-weight:300;color:var(--red)}
+.tag{background:var(--red);color:#fff;font-size:11px;font-weight:500;padding:3px 9px;border-radius:7px}
+.rbar{width:34px;height:5px;background:var(--red);margin-bottom:8px}
+.mark{font-weight:600;font-size:17px;letter-spacing:-.01em;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.mark .s{color:var(--ink)}.mark .t{color:var(--red)}
+.mark .sym{font-family:"Times New Roman",serif;font-style:italic;font-size:20px;color:var(--ink)}.mark .sym sub{color:var(--red);font-size:13px}
+h1{font-weight:500;font-size:clamp(26px,4vw,40px);line-height:1.08;margin:0 0 6px;text-wrap:balance;letter-spacing:-.02em}
+header p{margin:0;color:var(--mute);max-width:68ch;font-size:14.5px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.stage{position:relative;height:clamp(340px,60vh,720px);background:var(--deep);touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ro{position:absolute;left:10px;top:10px;background:var(--card);color:#f4f8ff;backdrop-filter:blur(6px);border:1px solid rgba(143,211,255,.18);border-radius:10px;padding:8px 11px;font-size:13.5px;line-height:1.45;font-variant-numeric:tabular-nums;pointer-events:none;max-width:calc(100% - 20px)}
+.ro .k{color:#a9bdd6}.ro b{font-weight:600}
+.ro .p{color:#ff5c8a}.ro .s{color:#8fd3ff}.ro .l{color:#c6b3ff}.ro .m{color:#7fe7c4}
+.tools{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.tools button{font:inherit;font-size:13px;color:#f4f8ff;background:var(--card);border:1px solid rgba(143,211,255,.18);border-radius:999px;padding:0 14px;height:36px;cursor:pointer}
+.hint{position:absolute;left:12px;bottom:12px;font-size:12.5px;color:#a9bdd6;pointer-events:none}
+.panel{background:#fff;padding:16px max(4vw,16px) 28px;display:flex;flex-direction:column;gap:16px}.panel>*{flex:none}
+.formula b{color:var(--red)}.svgbox{height:150px;position:relative}.svgbox svg{position:absolute;inset:0;width:100%;height:100%}
+.formula{background:var(--paper);border-left:3px solid var(--red);border-radius:4px 10px 10px 4px;padding:12px 14px;overflow-x:auto;font-size:15px;min-height:52px}
+.formula mjx-container{margin:.2em 0 !important}
+.grp{display:grid;gap:12px}
+.grp h3{margin:4px 0 0;font-size:13px;font-weight:600;color:var(--mute)}
+.ctl{display:grid;gap:6px}
+.lab{display:flex;justify-content:space-between;gap:10px;font-size:14.5px}
+.lab b{font-weight:600;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--red);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.btn,.seg button{font:inherit;font-size:13.5px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block;opacity:.35;box-shadow:0 0 0 1px var(--line)}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--tint)}
+.chip[aria-pressed=true] i{opacity:1}
+.btn{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.btn[aria-pressed=true]{background:transparent;color:var(--red)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.note{color:var(--mute);font-size:14px;margin:0}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1fr) 380px}.stage{height:calc(100vh - 140px);min-height:520px}.panel{max-height:calc(100vh - 140px);overflow-y:auto;border-left:1px solid var(--line)}}
+footer{text-align:center;color:var(--grey);font-size:12px;padding:14px 0 26px;background:var(--paper)}footer a{color:inherit}
+.st-back-wrap{margin-bottom:4px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},startup:{typeset:true}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/lines/LineSegmentsGeometry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/lines/LineGeometry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/lines/LineMaterial.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/lines/LineSegments2.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/lines/Line2.js"></script>
+</head><body>
+<header><div class="top"><a class="logo" href="../" aria-label="All visualizations"><span class="sym">σ<sub>τ</sub></span><span><b>Sigma</b><i>Tau</i></span></a><span class="tag">Vector calculus</span></div>
+<div class="rbar"></div><h1>Flux through a surface</h1><p>Flux adds up how much of the field crosses the surface: F · n over every patch. Colour shows F · n; particles show the flow.</p></header>
+<main>
+<div class="stage" id="stage"><div class="ro" id="ro"></div><div class="hint">Drag to rotate · pinch to zoom</div><div class="tools"><button type="button" id="reset">Reset view</button></div></div>
+<div class="panel"><div class="formula" id="fx"></div><div id="ctl" class="grp"></div><p class="note" id="note"></p></div>
+</main>
+<footer>SigmaTau · visualizations · <a href="/">Temirkhan Smagulov</a></footer>
+<script>
+{
+/* Shared 3D core: scene, lines, arrows, surfaces, contours, UI */
+const COL = { sky: 0x8fd3ff, pink: 0xff5c8a, white: 0xffffff, lav: 0xc6b3ff, mint: 0x7fe7c4, sea: 0x0a2540, dim: 0x4d6b8f };
+const CMAP = ['#173f73', '#2f78c4', '#8fd3ff', '#f2f7ff', '#ffa8c0', '#ff5c8a'].map(c => new THREE.Color(c));
+function cmap(t) {
+  t = Math.max(0, Math.min(1, t)) * (CMAP.length - 1);
+  const i = Math.min(CMAP.length - 2, Math.floor(t));
+  return CMAP[i].clone().lerp(CMAP[i + 1], t - i);
+}
+function signColor(v, m) { // diverging: sky (negative) .. white .. pink (positive)
+  const t = Math.max(-1, Math.min(1, v / (m || 1)));
+  return t < 0 ? new THREE.Color(0xf2f7ff).lerp(new THREE.Color(0x3d8fe0), -t) : new THREE.Color(0xf2f7ff).lerp(new THREE.Color(0xff5c8a), t);
+}
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const fmt = (v, d = 3) => (Math.abs(v) < 5e-13 ? 0 : v).toFixed(d).replace(/^-(0\.0+)$/, '$1');
+
+function Lab(el) {
+  const r = new THREE.WebGLRenderer({ antialias: true });
+  r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  r.setClearColor(0x061a33);
+  el.appendChild(r.domElement);
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(38, 1, 0.05, 400);
+  cam.up.set(0, 0, 1);
+  const ctl = new THREE.OrbitControls(cam, r.domElement);
+  ctl.enableDamping = true; ctl.dampingFactor = 0.12;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x1b2c44, 0.85));
+  const dl = new THREE.DirectionalLight(0xffffff, 0.75); dl.position.set(6, -4, 12); scene.add(dl);
+  const dl2 = new THREE.DirectionalLight(0x8fd3ff, 0.25); dl2.position.set(-6, 5, -4); scene.add(dl2);
+  const lab = { el, r, scene, cam, ctl, mats: new Set(), ticks: [], w: 1, h: 1 };
+  let home = null;
+  lab.view = (pos, target) => { home = [pos.clone(), target.clone()]; cam.position.copy(pos); ctl.target.copy(target); ctl.update(); };
+  lab.reset = () => home && lab.view(home[0], home[1]);
+  function size() {
+    const w = Math.max(1, el.clientWidth), h = Math.max(1, el.clientHeight);
+    lab.w = w; lab.h = h; r.setSize(w, h, false);
+    cam.aspect = w / h; cam.fov = cam.aspect < 0.95 ? 2 * Math.atan(Math.tan(19 * Math.PI / 180) * 0.95 / cam.aspect) * 180 / Math.PI : 38; cam.updateProjectionMatrix();
+    lab.mats.forEach(m => m.resolution.set(w, h));
+  }
+  const ro = new ResizeObserver(size); ro.observe(el); size();
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    for (const f of lab.ticks) f(dt, now / 1000);
+    ctl.update(); r.render(scene, cam);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  lab.free = obj => {
+    if (!obj) return;
+    obj.traverse(o => {
+      if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose();
+      const ms = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
+      ms.forEach(m => { if (m.userData.shared) return; lab.mats.delete(m); if (m.map) m.map.dispose(); m.dispose(); });
+    });
+    if (obj.parent) obj.parent.remove(obj);
+  };
+  // a named slot holding one object that is rebuilt on demand
+  lab.slot = () => { const g = new THREE.Group(); scene.add(g); g.set = o => { [...g.children].forEach(lab.free); if (o) g.add(o); return o; }; return g; };
+  return lab;
+}
+
+function lineMat(lab, color, width, o = {}) {
+  const m = new THREE.LineMaterial({ color, linewidth: width, transparent: true, opacity: o.opacity ?? 1, depthTest: o.depthTest ?? true, dashed: !!o.dashed, dashSize: o.dash || 0.15, gapSize: o.gap || 0.1 });
+  m.resolution.set(lab.w, lab.h); lab.mats.add(m); return m;
+}
+function polyline(lab, pts, color, width = 3, o = {}) {
+  if (pts.length < 2) return new THREE.Group();
+  const g = new THREE.LineGeometry();
+  g.setPositions(pts.flatMap(p => [p.x, p.y, p.z]));
+  const l = new THREE.Line2(g, lineMat(lab, color, width, o));
+  if (o.dashed) l.computeLineDistances();
+  if (o.order != null) l.renderOrder = o.order;
+  return l;
+}
+function segments(lab, flat, color, width = 2, o = {}) {
+  if (flat.length < 6) return new THREE.Group();
+  const g = new THREE.LineSegmentsGeometry(); g.setPositions(flat);
+  const l = new THREE.LineSegments2(g, lineMat(lab, color, width, o));
+  if (o.dashed) l.computeLineDistances();
+  if (o.order != null) l.renderOrder = o.order;
+  return l;
+}
+
+const _shaft = new THREE.CylinderGeometry(1, 1, 1, 10).translate(0, 0.5, 0); _shaft.userData.shared = true;
+const _cone = new THREE.ConeGeometry(1, 1, 14).translate(0, 0.5, 0); _cone.userData.shared = true;
+const _mcache = {};
+function solidMat(color, o = {}) {
+  const key = color + '|' + (o.opacity ?? 1) + '|' + (o.emissive ?? 0);
+  if (!_mcache[key]) {
+    const m = new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.05, transparent: (o.opacity ?? 1) < 1, opacity: o.opacity ?? 1, emissive: color, emissiveIntensity: o.emissive ?? 0.25 });
+    m.userData.shared = true; _mcache[key] = m;
+  }
+  return _mcache[key];
+}
+function arrow(from, vec, color, r = 0.035, o = {}) {
+  const g = new THREE.Group(); const len = vec.length();
+  if (len < 1e-6) return g;
+  const hl = Math.min(o.head || r * 7, len * 0.45), mat = solidMat(color, o);
+  const s = new THREE.Mesh(_shaft, mat); s.scale.set(r, len - hl, r);
+  const c = new THREE.Mesh(_cone, mat); c.scale.set(r * 2.6, hl, r * 2.6); c.position.y = len - hl;
+  g.add(s, c); g.position.copy(from);
+  g.quaternion.setFromUnitVectors(V3(0, 1, 0), vec.clone().normalize());
+  return g;
+}
+function dot(p, color, r = 0.08) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), solidMat(color, { emissive: 0.4 }));
+  m.position.copy(p); return m;
+}
+
+function label(text, color = '#ffffff', h = 0.34) {
+  const c = document.createElement('canvas'), x = c.getContext('2d'), fs = 64;
+  const font = `600 ${fs}px "Hanken Grotesk", system-ui, sans-serif`;
+  x.font = font; const w = Math.ceil(x.measureText(text).width) + 24;
+  c.width = w; c.height = fs + 24; x.font = font;
+  x.fillStyle = color; x.textBaseline = 'middle'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 8;
+  x.fillText(text, 12, c.height / 2);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
+  s.scale.set(h * c.width / c.height, h, 1); s.renderOrder = 10; return s;
+}
+
+function axes(lab, ext, names = ['x', 'y', 'z'], o = {}) {
+  const g = new THREE.Group(), cols = ['#ff8fae', '#8fd3ff', '#ffffff'];
+  const dirs = [V3(1, 0, 0), V3(0, 1, 0), V3(0, 0, 1)];
+  ext.forEach((e, i) => {
+    if (!e) return;
+    const a = dirs[i].clone().multiplyScalar(e[0]), b = dirs[i].clone().multiplyScalar(e[1]);
+    g.add(polyline(lab, [a, b], 0xa9bdd6, 1.6, { opacity: 0.85 }));
+    g.add(arrow(b, dirs[i].clone().multiplyScalar(0.25), 0xa9bdd6, 0.02, { head: 0.25 }));
+    const l = label(names[i], cols[i], o.lh || 0.36); l.position.copy(b.clone().add(dirs[i].clone().multiplyScalar(0.5))); g.add(l);
+  });
+  return g;
+}
+function grid(lab, x0, x1, y0, y1, step, z = 0, color = 0x24476f) {
+  const f = [];
+  for (let x = Math.ceil(x0 / step) * step; x <= x1 + 1e-9; x += step) f.push(x, y0, z, x, y1, z);
+  for (let y = Math.ceil(y0 / step) * step; y <= y1 + 1e-9; y += step) f.push(x0, y, z, x1, y, z);
+  return segments(lab, f, color, 1, { opacity: 0.7 });
+}
+
+// parametric surface: fn(u,v) -> [x,y,z]; colorFn(x,y,z,u,v) -> THREE.Color
+function paramSurface(fn, u0, u1, v0, v1, nu, nv, colorFn, o = {}) {
+  const pos = [], col = [], idx = [];
+  for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
+    const u = u0 + (u1 - u0) * i / nu, v = v0 + (v1 - v0) * j / nv, p = fn(u, v);
+    pos.push(p[0], p[1], p[2]);
+    const c = colorFn ? colorFn(p[0], p[1], p[2], u, v) : new THREE.Color(0x8fd3ff); col.push(c.r, c.g, c.b);
+  }
+  for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
+    const a = j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1;
+    idx.push(a, b, d, a, d, c);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  const op = o.opacity ?? 1;
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.55, metalness: 0.0, transparent: op < 1, opacity: op, depthWrite: op >= 1 || !!o.depthWrite, emissive: 0x0a1a30, emissiveIntensity: 0.3 });
+  const mesh = new THREE.Mesh(g, m); if (op < 1) mesh.renderOrder = o.order ?? 2; return mesh;
+}
+// wire mesh lines on a parametric surface
+function paramWires(lab, fn, u0, u1, v0, v1, ku, kv, color = 0xffffff, o = {}) {
+  const f = [], N = 60;
+  for (let i = 0; i <= ku; i++) { const u = u0 + (u1 - u0) * i / ku; for (let k = 0; k < N; k++) { const a = fn(u, v0 + (v1 - v0) * k / N), b = fn(u, v0 + (v1 - v0) * (k + 1) / N); f.push(...a, ...b); } }
+  for (let i = 0; i <= kv; i++) { const v = v0 + (v1 - v0) * i / kv; for (let k = 0; k < N; k++) { const a = fn(u0 + (u1 - u0) * k / N, v), b = fn(u0 + (u1 - u0) * (k + 1) / N, v); f.push(...a, ...b); } }
+  return segments(lab, f, color, o.width || 1, { opacity: o.opacity ?? 0.25 });
+}
+function graphSurface(f, x0, x1, y0, y1, n, colorFn, o) {
+  return paramSurface((x, y) => [x, y, f(x, y)], x0, x1, y0, y1, n, n, colorFn, o);
+}
+
+// marching squares: returns flat [x,y,x,y,...] segment endpoints for level c
+function contour(f, x0, x1, y0, y1, n, c) {
+  const hx = (x1 - x0) / n, hy = (y1 - y0) / n, F = [], out = [];
+  for (let j = 0; j <= n; j++) { F[j] = []; for (let i = 0; i <= n; i++) F[j][i] = f(x0 + i * hx, y0 + j * hy) - c; }
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const xa = x0 + i * hx, ya = y0 + j * hy;
+    const v = [F[j][i], F[j][i + 1], F[j + 1][i + 1], F[j + 1][i]];
+    const P = [[xa, ya], [xa + hx, ya], [xa + hx, ya + hy], [xa, ya + hy]];
+    const pts = [];
+    for (let e = 0; e < 4; e++) {
+      const a = v[e], b = v[(e + 1) % 4];
+      if ((a < 0) !== (b < 0)) { const t = a / (a - b), p = P[e], q = P[(e + 1) % 4]; pts.push([p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]); }
+    }
+    if (pts.length === 2) out.push(...pts[0], ...pts[1]);
+    else if (pts.length === 4) {
+      const ctr = (v[0] + v[1] + v[2] + v[3]) / 4;
+      if ((ctr < 0) === (v[0] < 0)) out.push(...pts[0], ...pts[1], ...pts[2], ...pts[3]);
+      else out.push(...pts[0], ...pts[3], ...pts[1], ...pts[2]);
+    }
+  }
+  return out;
+}
+const dfx = (f, x, y, h = 1e-4) => (f(x + h, y) - f(x - h, y)) / (2 * h);
+const dfy = (f, x, y, h = 1e-4) => (f(x, y + h) - f(x, y - h)) / (2 * h);
+function simpson(g, a, b, n = 400) { if (n % 2) n++; const h = (b - a) / n; let s = g(a) + g(b); for (let i = 1; i < n; i++) s += g(a + i * h) * (i % 2 ? 4 : 2); return s * h / 3; }
+function simpson2(f, x0, x1, y0, y1, n = 120) { return simpson(x => simpson(y => f(x, y), y0, y1, n), x0, x1, n); }
+
+/* ---------- UI ---------- */
+const UI = {
+  group(parent, title) { const d = document.createElement('section'); d.className = 'grp'; if (title) { const h = document.createElement('h3'); h.textContent = title; d.appendChild(h); } parent.appendChild(d); return d; },
+  slider(parent, o, on) {
+    const w = document.createElement('label'); w.className = 'ctl';
+    w.innerHTML = `<span class="lab"><span></span><b></b></span><input type="range">`;
+    w.querySelector('.lab span').innerHTML = o.label;
+    const inp = w.querySelector('input'), out = w.querySelector('b');
+    Object.assign(inp, { min: o.min, max: o.max, step: o.step, value: o.value });
+    const f = o.fmt || (v => v);
+    const api = { get value() { return +inp.value; }, set(v, fire = true) { inp.value = v; out.textContent = f(+inp.value); if (fire) on(+inp.value); }, el: inp };
+    inp.addEventListener('input', () => { out.textContent = f(+inp.value); on(+inp.value); });
+    out.textContent = f(+inp.value); parent.appendChild(w); return api;
+  },
+  toggle(parent, text, val, on, sw) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+    b.innerHTML = (sw ? `<i style="background:${sw}"></i>` : '') + text;
+    b.setAttribute('aria-pressed', val);
+    const api = { get value() { return b.getAttribute('aria-pressed') === 'true'; }, set(v) { b.setAttribute('aria-pressed', v); on(v); }, el: b };
+    b.addEventListener('click', () => api.set(!api.value));
+    let row = parent.lastElementChild; if (!row || !row.classList.contains('chips')) { row = document.createElement('div'); row.className = 'chips'; parent.appendChild(row); }
+    row.appendChild(b); return api;
+  },
+  seg(parent, text, opts, val, on) {
+    const w = document.createElement('div'); w.className = 'ctl';
+    if (text) { const s = document.createElement('span'); s.className = 'lab'; s.innerHTML = text; w.appendChild(s); }
+    const row = document.createElement('div'); row.className = 'seg'; row.setAttribute('role', 'group');
+    let cur = val;
+    const btns = opts.map(([v, t]) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = t; b.dataset.v = v; b.addEventListener('click', () => api.set(v)); row.appendChild(b); return b; });
+    const api = { get value() { return cur; }, set(v, fire = true) { cur = v; btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.v == String(v))); if (fire) on(v); }, el: row };
+    api.set(val, false); w.appendChild(row); parent.appendChild(w); return api;
+  },
+  button(parent, text, on) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.innerHTML = text; b.addEventListener('click', on);
+    let row = parent.lastElementChild; if (!row || !row.classList.contains('chips')) { row = document.createElement('div'); row.className = 'chips'; parent.appendChild(row); }
+    row.appendChild(b); return b;
+  }
+};
+function tex(el, s) { el.innerHTML = s; const M = window.MathJax; if (M && M.startup && M.startup.promise) M.startup.promise.then(() => M.typesetPromise([el])).catch(() => {}); }
+// play/pause animator for a slider
+function player(lab, btn, slider, speed, loop = true) {
+  let on = false;
+  const set = v => { on = v; btn.textContent = on ? 'Pause' : 'Play'; btn.setAttribute('aria-pressed', on); };
+  btn.addEventListener('click', () => { if (!on && slider.value >= +slider.el.max - 1e-9 && !loop) slider.set(+slider.el.min); set(!on); });
+  lab.ticks.push(dt => {
+    if (!on) return;
+    const mn = +slider.el.min, mx = +slider.el.max; let v = slider.value + speed * dt * (mx - mn);
+    if (v > mx) { if (loop) v = mn + (v - mx); else { v = mx; set(false); } }
+    slider.set(v);
+  });
+  set(false); return { set };
+}
+
+const lab = Lab(document.getElementById('stage'));
+document.getElementById('reset').onclick = lab.reset;
+const ro = document.getElementById('ro'), fx = document.getElementById('fx'), ctl = document.getElementById('ctl'), note = document.getElementById('note');
+
+// surfaces r(u,v); the cross product r_u x r_v gives the default orientation (up / outward)
+const SURF = {
+  hemi: { name: 'Hemisphere', r: (u, v) => [2 * Math.sin(v) * Math.cos(u), 2 * Math.sin(v) * Math.sin(u), 2 * Math.cos(v)], u: [0, 2 * Math.PI], v: [0, Math.PI / 2], flip: true, tex: 'x^2+y^2+z^2=4,\\ z\\ge0' },
+  para: { name: 'Paraboloid cap', r: (u, v) => [v * Math.cos(u), v * Math.sin(u), 2.4 - .6 * v * v], u: [0, 2 * Math.PI], v: [0, 2], flip: true, tex: 'z=2.4-0.6(x^2+y^2),\\ z\\ge0' },
+  disk: { name: 'Flat disk', r: (u, v) => [v * Math.cos(u), v * Math.sin(u), 0], u: [0, 2 * Math.PI], v: [0, 2], flip: true, tex: 'z=0,\\ x^2+y^2\\le4' },
+  saddle: { name: 'Saddle patch', r: (u, v) => [u, v, 1.2 + (u * u - v * v) / 4], u: [-2, 2], v: [-2, 2], flip: false, tex: 'z=1.2+\\tfrac{x^2-y^2}{4},\\ |x|,|y|\\le2' },
+};
+const FIELDS = {
+  up: { name: 'Uniform ⟨0,0,1⟩', F: (x, y, z) => [0, 0, 1], tex: '\\vec F=\\langle 0,0,1\\rangle', div: 0 },
+  rad: { name: 'Radial ⟨x,y,z⟩/2', F: (x, y, z) => [x / 2, y / 2, z / 2], tex: '\\vec F=\\tfrac12\\langle x,y,z\\rangle', div: 1.5 },
+  swirl: { name: 'Swirl ⟨−y,x,0⟩', F: (x, y, z) => [-y / 2, x / 2, 0], tex: '\\vec F=\\tfrac12\\langle -y,x,0\\rangle', div: 0 },
+  wind: { name: 'Wind ⟨0.8,0,0.5⟩', F: (x, y, z) => [.8, 0, .5], tex: '\\vec F=\\langle 0.8,0,0.5\\rangle', div: 0 },
+};
+let sk = 'hemi', fk = 'up', flip = false, show = { normals: true, onsurf: true, space: false, parts: true }, op = .85;
+const sSurf = lab.slot(), sN = lab.slot(), sF = lab.slot(), sSp = lab.slot(), sB = lab.slot();
+lab.scene.add(axes(lab, [[-3, 3.3], [-3, 3.3], [-.6, 3.4]]));
+lab.scene.add(grid(lab, -3, 3, -3, 3, .5, -.002, 0x1d3b5e));
+
+function normal(s, u, v) { // r_u x r_v with chosen orientation
+  const h = 1e-4, a = s.r(u + h, v), b = s.r(u - h, v), c = s.r(u, v + h), d = s.r(u, v - h);
+  const ru = V3((a[0] - b[0]) / (2 * h), (a[1] - b[1]) / (2 * h), (a[2] - b[2]) / (2 * h)), rv = V3((c[0] - d[0]) / (2 * h), (c[1] - d[1]) / (2 * h), (c[2] - d[2]) / (2 * h));
+  const n = ru.cross(rv); if (s.flip !== flip) n.negate(); return n;
+}
+function fluxOf(s, F) {
+  const M = 160; let sum = 0; const du = (s.u[1] - s.u[0]) / M, dv = (s.v[1] - s.v[0]) / M;
+  for (let i = 0; i < M; i++) for (let j = 0; j < M; j++) { const u = s.u[0] + (i + .5) * du, v = s.v[0] + (j + .5) * dv, p = s.r(u, v), f = F(...p), n = normal(s, u, v); sum += (f[0] * n.x + f[1] * n.y + f[2] * n.z) * du * dv; }
+  return sum;
+}
+function build() {
+  const s = SURF[sk], F = FIELDS[fk].F;
+  let mx = 1e-6; const fdn = (u, v) => { const p = s.r(u, v), f = F(...p), n = normal(s, u, v).normalize(); return f[0] * n.x + f[1] * n.y + f[2] * n.z; };
+  for (let i = 0; i <= 20; i++) for (let j = 0; j <= 20; j++) mx = Math.max(mx, Math.abs(fdn(s.u[0] + (s.u[1] - s.u[0]) * i / 20, s.v[0] + (s.v[1] - s.v[0]) * j / 20)));
+  sSurf.set(new THREE.Group().add(
+    paramSurface(s.r, s.u[0], s.u[1], s.v[0], s.v[1], 72, 36, (x, y, z, u, v) => signColor(fdn(u, v), Math.max(mx, .5)), { opacity: op, order: 2 }),
+    paramWires(lab, s.r, s.u[0], s.u[1], s.v[0], s.v[1], 12, 6, 0xffffff, { opacity: .18 })));
+  const ng = new THREE.Group(), fg = new THREE.Group();
+  const K = 9, J = 4;
+  for (let i = 0; i < (sk === 'saddle' ? 6 : K); i++) for (let j = 0; j < (sk === 'saddle' ? 6 : J); j++) {
+    const u = s.u[0] + (s.u[1] - s.u[0]) * (sk === 'saddle' ? (i + .5) / 6 : i / K), v = s.v[0] + (s.v[1] - s.v[0]) * (sk === 'saddle' ? (j + .5) / 6 : (j + 1) / (J + .3));
+    const p = V3(...s.r(u, v)), n = normal(s, u, v).normalize(), f = F(p.x, p.y, p.z), fv = V3(...f);
+    ng.add(arrow(p, n.clone().multiplyScalar(.5), 0xffffff, .018, { head: .12 }));
+    if (fv.length() > 1e-6) fg.add(arrow(p, fv.clone().multiplyScalar(.55), COL.lav, .022, { head: .14 }));
+  }
+  if (sk !== 'saddle') { const p = V3(...s.r(0, s.v[0])), n = normal(s, .3, s.v[0] + 1e-3).normalize(); ng.add(arrow(p, n.multiplyScalar(.5), 0xffffff, .018, { head: .12 })); const f = V3(...F(p.x, p.y, p.z)); if (f.length() > 1e-6) fg.add(arrow(p, f.multiplyScalar(.55), COL.lav, .022, { head: .14 })); }
+  sN.set(ng); sF.set(fg);
+  const sp = new THREE.Group();
+  for (let x = -2.5; x <= 2.51; x += 1.25) for (let y = -2.5; y <= 2.51; y += 1.25) for (let z = .25; z <= 3; z += .9) { const f = V3(...F(x, y, z)); if (f.length() > 1e-6) sp.add(arrow(V3(x, y, z), f.multiplyScalar(.4), COL.lav, .012, { opacity: .35, head: .1 })); }
+  sSp.set(sp);
+  vis();
+  const phi = fluxOf(s, F);
+  const same = (sk === 'hemi' || sk === 'para' || sk === 'disk');
+  ro.innerHTML = `<span class="k">${s.name} · ${FIELDS[fk].name}</span><br><span class="p">flux</span> <b>${fmt(phi, 4)}</b> <span class="k">(${fmt(phi / Math.PI, 3)}π)</span><br><span class="k">normal points</span> <b>${flip ? (sk === 'hemi' ? 'inward' : 'down') : (sk === 'hemi' ? 'outward' : 'up')}</b>`;
+  tex(fx, `\\(${FIELDS[fk].tex},\\quad S:\\ ${s.tex}\\)<br>\\(\\displaystyle \\Phi=\\iint_S \\vec F\\cdot\\hat n\\,dS=\\iint_D \\vec F\\big(\\vec r(u,v)\\big)\\cdot\\big(\\vec r_u\\times\\vec r_v\\big)\\,du\\,dv\\)` + (same && FIELDS[fk].div === 0 ? `<br>\\(\\nabla\\cdot\\vec F=0:\\ \\text{every cap on the circle } x^2+y^2=4 \\text{ has the same flux}\\)` : ''));
+}
+function vis() { sN.visible = show.normals; sF.visible = show.onsurf; sSp.visible = show.space; sB.visible = show.parts; }
+
+// particles following the field
+const NP = 700, pos = new Float32Array(NP * 3), age = new Float32Array(NP);
+const spawn = i => { pos[i * 3] = (Math.random() * 2 - 1) * 2.8; pos[i * 3 + 1] = (Math.random() * 2 - 1) * 2.8; pos[i * 3 + 2] = -.5 + Math.random() * 3.6; age[i] = Math.random() * 4; };
+for (let i = 0; i < NP; i++) spawn(i);
+const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+sB.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffffff, size: 3, sizeAttenuation: false, transparent: true, opacity: .75, depthWrite: false })));
+lab.ticks.push(dt => {
+  if (!show.parts) return; const F = FIELDS[fk].F;
+  for (let i = 0; i < NP; i++) {
+    const k = i * 3, f = F(pos[k], pos[k + 1], pos[k + 2]);
+    pos[k] += f[0] * dt * .9; pos[k + 1] += f[1] * dt * .9; pos[k + 2] += f[2] * dt * .9; age[i] += dt;
+    if (age[i] > 4 || Math.abs(pos[k]) > 3 || Math.abs(pos[k + 1]) > 3 || pos[k + 2] > 3.2 || pos[k + 2] < -.6) spawn(i), age[i] = 0;
+  }
+  pg.attributes.position.needsUpdate = true;
+});
+
+UI.seg(ctl, 'Surface S', Object.entries(SURF).map(([k, v]) => [k, v.name]), sk, v => { sk = v; build(); });
+UI.seg(ctl, 'Field F', Object.entries(FIELDS).map(([k, v]) => [k, v.name]), fk, v => { fk = v; build(); });
+const S = UI.group(ctl, 'Show');
+UI.toggle(S, 'Flip orientation', false, v => { flip = v; build(); }, '#ff5c8a');
+UI.toggle(S, 'Normals n', true, v => { show.normals = v; vis(); }, '#ffffff');
+UI.toggle(S, 'F on surface', true, v => { show.onsurf = v; vis(); }, '#c6b3ff');
+UI.toggle(S, 'F in space', false, v => { show.space = v; vis(); }, '#c6b3ff');
+UI.toggle(S, 'Flow particles', true, v => { show.parts = v; vis(); }, '#ffffff');
+UI.slider(S, { label: 'Surface opacity', min: .2, max: 1, step: .05, value: op, fmt: v => Math.round(v * 100) + '%' }, v => { op = v; build(); });
+note.innerHTML = 'Surface colour is F · n at each point: <span style="color:#e0245e">pink</span> where the field crosses along n, <span style="color:#2f78c4">blue</span> where it crosses against n, white where it slides along the surface. Try the uniform field on the hemisphere, paraboloid and disk: all three give 4π.';
+lab.view(V3(7.5, -8, 6), V3(0, 0, 1));
+build();
+
+}
+</script>
+<script src="../../back.js"></script>
+</body></html>
