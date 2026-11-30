@@ -75,7 +75,7 @@ p.body{font-size:15px;margin:0 0 10px}
 .tile p{margin:0;color:var(--grey);font-size:13.5px;line-height:1.45}
 
 /* Prices */
-.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
 .price{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column}
 .price.main{border:2px solid var(--ink)}
 .price .name{font-weight:500;font-size:15px}
@@ -218,6 +218,12 @@ footer a{color:inherit}
 <a class="btn primary" href="#book">Start with a free trial</a>
 </div>
 <div class="price">
+<span class="name">Small group</span>
+<span class="amt">7,000 ₸ <small>/ hour</small></span>
+<ul><li>2–4 students from the same course</li><li>Come with your classmates</li><li>Paid monthly, upfront</li></ul>
+<a class="btn outline" href="#book">Book together</a>
+</div>
+<div class="price">
 <span class="name">Group<span class="badge">Coming soon</span></span>
 <span class="amt">5,000 ₸ <small>/ hour</small></span>
 <ul><li>Up to 8 students</li><li>Fixed weekly schedule</li>
@@ -249,7 +255,8 @@ footer a{color:inherit}
 <h3 style="margin-top:0">Group lessons</h3>
 <ul>
 <li><b>Payment:</b> the month is paid upfront, before its first lesson.</li>
-<li><b>Minimum size:</b> a group starts with at least 5 students; if it doesn't fill, full refund.</li>
+<li><b>Minimum size:</b> a group starts with at least 5 students, a small group with at least 2; if it doesn't fill, full refund.</li>
+<li><b>Small group down to one student:</b> the remaining student can continue at the individual rate, or we pause until a new classmate joins.</li>
 <li><b>Missed lessons:</b> not refunded, but you get all the materials and the Moodle quiz to catch up.</li>
 <li><b>Refunds:</b> full refund before the first lesson; once the month starts it isn't refundable — you can simply not renew.</li>
 <li><b>If I cancel:</b> the lesson is rescheduled or credited to your next month.</li>
@@ -285,7 +292,7 @@ footer a{color:inherit}
 <details><summary>I'm really behind. Is that okay?</summary><p>Yes. The trial lesson and the first quizzes show where the gaps are, and we start from there — even if that's material from earlier courses.</p></details>
 <details><summary>Can you help with my specific university course?</summary><p>Yes. Send me your syllabus, lecture notes or past exams and I'll build the lessons around them.</p></details>
 <details><summary>How many lessons will I need?</summary><p>It depends on your goal. For ongoing support, one lesson a week usually works well. Before an exam, students often take two or three a week.</p></details>
-<details><summary>Individual or group — which should I choose?</summary><p>Individual lessons are fully tailored to you and your schedule. Groups follow a set plan at a lower price per hour and suit students taking a standard course who can attend at a fixed time.</p></details>
+<details><summary>Individual or group — which should I choose?</summary><p>Individual lessons are fully tailored to you and your schedule. A small group (2–4 classmates from the same course) is a good middle ground: still close attention, at a lower price. Larger groups follow a set plan at the lowest price per hour and suit students taking a standard course who can attend at a fixed time.</p></details>
 <details><summary>What do I need for the lessons?</summary><p>A laptop or tablet with Google Meet, a stable internet connection, and something to write on. Moodle works in your browser.</p></details>
 <!-- PLACEHOLDER: payment methods -->
 <details><summary>How do I pay?</summary><p><span class="ph">Payment methods (e.g. Kaspi transfer, card)</span></p></details>
