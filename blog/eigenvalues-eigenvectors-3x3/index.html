@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>How to Find Eigenvalues and Eigenvectors of a 3×3 Matrix (Worked Example) · SigmaTau</title>
+<meta name="description" content="Step-by-step worked example: find the eigenvalues and eigenvectors of a 3×3 matrix using the characteristic polynomial, with checks and two practice problems with answers.">
+<link rel="canonical" href="https://temirkhansmagulov.github.io/blog/eigenvalues-eigenvectors-3x3/">
+<link rel="alternate" hreflang="en" href="https://temirkhansmagulov.github.io/blog/eigenvalues-eigenvectors-3x3/">
+<link rel="alternate" hreflang="ru" href="https://temirkhansmagulov.github.io/blog/ru/eigenvalues-eigenvectors-3x3/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Find Eigenvalues and Eigenvectors of a 3×3 Matrix">
+<meta property="og:description" content="Worked example with every step, checks and practice problems.">
+<meta property="og:url" content="https://temirkhansmagulov.github.io/blog/eigenvalues-eigenvectors-3x3/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article",
+ "headline":"How to Find Eigenvalues and Eigenvectors of a 3×3 Matrix: Worked Example",
+ "datePublished":"2026-12-09","dateModified":"2026-12-09","inLanguage":"en",
+ "author":{"@type":"Person","name":"Temirkhan Smagulov","url":"https://temirkhansmagulov.github.io/"},
+ "publisher":{"@type":"Organization","name":"SigmaTau"},
+ "mainEntityOfPage":"https://temirkhansmagulov.github.io/blog/eigenvalues-eigenvectors-3x3/"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<!-- Math rendering (KaTeX): write \( ... \) for inline math and $$ ... $$ for display math -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('article'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<section class="hero"><div class="in">
+<header class="top">
+<a class="logo" href="/"><span class="mark">σ<sub>τ</sub></span><span><b>Sigma</b><i>Tau</i></span></a>
+<nav class="lang" aria-label="Language"><span aria-current="true">EN</span><a href="/blog/ru/eigenvalues-eigenvectors-3x3/" hreflang="ru" lang="ru">RU</a></nav>
+</header>
+<div class="bar"></div>
+<h1>How to Find Eigenvalues and Eigenvectors of a 3×3 Matrix: Worked Example</h1>
+<p class="meta"><span class="tag">Linear Algebra</span><time datetime="2026-12-09">9 Dec 2026</time> · 7 min read · Temirkhan Smagulov</p>
+</div></section>
+
+<main class="in">
+<article>
+
+<div class="box grey toc"><strong>In this post</strong>
+<ol>
+<li><a href="#idea">The idea in one line</a></li>
+<li><a href="#method">The method in 3 steps</a></li>
+<li><a href="#example">Worked example</a></li>
+<li><a href="#check">How to check your answer</a></li>
+<li><a href="#mistakes">Common mistakes</a></li>
+<li><a href="#practice">Practice problems</a></li>
+</ol></div>
+
+<h2 id="idea">The idea in one line</h2>
+<p>A nonzero vector \(v\) is an <b>eigenvector</b> of a matrix \(A\) if \(A\) only stretches it: \(Av = \lambda v\). The number \(\lambda\) is the <b>eigenvalue</b>. Rewriting, \((A-\lambda I)v = 0\) must have a nonzero solution, which happens exactly when</p>
+$$\det(A-\lambda I) = 0.$$
+
+<h2 id="method">The method in 3 steps</h2>
+<ol>
+<li><b>Characteristic polynomial.</b> Compute \(\det(A-\lambda I)\). For a 3×3 matrix this is a cubic in \(\lambda\).</li>
+<li><b>Eigenvalues.</b> Solve \(\det(A-\lambda I)=0\).</li>
+<li><b>Eigenvectors.</b> For each eigenvalue, solve \((A-\lambda I)v=0\) by row reduction. Any nonzero solution works.</li>
+</ol>
+
+<h2 id="example">Worked example</h2>
+<p>Find the eigenvalues and eigenvectors of</p>
+$$A=\begin{pmatrix}4&0&1\\-2&1&0\\-2&0&1\end{pmatrix}.$$
+
+<h3>Step 1: characteristic polynomial</h3>
+$$A-\lambda I=\begin{pmatrix}4-\lambda&0&1\\-2&1-\lambda&0\\-2&0&1-\lambda\end{pmatrix}.$$
+<p>Call this determinant \(p(\lambda)\) and expand along the first row. The middle term vanishes because of the 0:</p>
+$$\begin{aligned}p(\lambda)&=(4-\lambda)\begin{vmatrix}1-\lambda&0\\0&1-\lambda\end{vmatrix}\\&\quad+1\cdot\begin{vmatrix}-2&1-\lambda\\-2&0\end{vmatrix}\\&=(4-\lambda)(1-\lambda)^2+2(1-\lambda).\end{aligned}$$
+<div class="box"><strong>Tip: factor, don't expand</strong>Both terms contain \((1-\lambda)\). Pull it out instead of multiplying everything into a cubic:</div>
+$$\begin{aligned}p(\lambda)&=(1-\lambda)\big[(4-\lambda)(1-\lambda)+2\big]\\&=(1-\lambda)(\lambda^2-5\lambda+6)\\&=(1-\lambda)(\lambda-2)(\lambda-3).\end{aligned}$$
+
+<h3>Step 2: eigenvalues</h3>
+$$\lambda_1=1,\qquad \lambda_2=2,\qquad \lambda_3=3.$$
+
+<h3>Step 3: eigenvectors</h3>
+<p><b>For \(\lambda_1=1\):</b></p>
+$$A-I=\begin{pmatrix}3&0&1\\-2&0&0\\-2&0&0\end{pmatrix}.$$
+<p>Row 2 gives \(x=0\), then row 1 gives \(z=0\). The variable \(y\) is free, so</p>
+$$v_1=\begin{pmatrix}0\\1\\0\end{pmatrix}.$$
+
+<p><b>For \(\lambda_2=2\):</b></p>
+$$A-2I=\begin{pmatrix}2&0&1\\-2&-1&0\\-2&0&-1\end{pmatrix}.$$
+<p>Row 1: \(2x+z=0\), so \(x=-\tfrac{z}{2}\). Row 2: \(-2x-y=0\), so \(y=-2x=z\). Take \(z=2\) to avoid fractions:</p>
+$$v_2=\begin{pmatrix}-1\\2\\2\end{pmatrix}.$$
+
+<p><b>For \(\lambda_3=3\):</b></p>
+$$A-3I=\begin{pmatrix}1&0&1\\-2&-2&0\\-2&0&-2\end{pmatrix}.$$
+<p>Row 1: \(x=-z\). Row 2: \(y=-x=z\). Take \(z=1\):</p>
+$$v_3=\begin{pmatrix}-1\\1\\1\end{pmatrix}.$$
+
+<h2 id="check">How to check your answer</h2>
+<ul>
+<li><b>Trace check:</b> the eigenvalues add up to the trace. \(1+2+3=6\) and \(\operatorname{tr}A=4+1+1=6\). ✓</li>
+<li><b>Determinant check:</b> the eigenvalues multiply to \(\det A\). \(1\cdot2\cdot3=6=\det A\). ✓</li>
+<li><b>Direct check:</b> multiply. For example, \(Av_3=(4\cdot(-1)+1,\;-2\cdot(-1)+1,\;-2\cdot(-1)+1)^T=(-3,3,3)^T=3v_3\). ✓</li>
+</ul>
+
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+<li>Subtracting \(\lambda\) from every entry instead of only the diagonal.</li>
+<li>Expanding into a cubic and then struggling to factor it. Look for a common factor first.</li>
+<li>Writing the zero vector as an eigenvector. Eigenvectors must be nonzero.</li>
+<li>Getting a system with only the zero solution. This means the eigenvalue is wrong: \(A-\lambda I\) must have a row of zeros after reduction.</li>
+</ul>
+
+<h2 id="practice">Practice problems</h2>
+<p><b>1.</b> Find the eigenvalues and eigenvectors of \(B=\begin{pmatrix}2&0&0\\1&3&0\\4&-1&5\end{pmatrix}\).</p>
+<details><summary>Show answer</summary>
+<p>\(B\) is triangular, so its eigenvalues are the diagonal entries: \(2,\,3,\,5\).</p>
+<p>Eigenvectors: \(\lambda=2:\ (-3,3,5)^T\); \(\lambda=3:\ (0,2,1)^T\); \(\lambda=5:\ (0,0,1)^T\).</p>
+</details>
+
+<p><b>2.</b> Find the eigenvalues and eigenvectors of \(C=\begin{pmatrix}1&1&0\\0&1&0\\0&0&2\end{pmatrix}\). Can \(C\) be diagonalized?</p>
+<details><summary>Show answer</summary>
+<p>Eigenvalues: \(\lambda=1\) (twice) and \(\lambda=2\).</p>
+<p>For \(\lambda=1\) there is only one independent eigenvector, \((1,0,0)^T\). For \(\lambda=2\): \((0,0,1)^T\).</p>
+<p>That gives only 2 independent eigenvectors for a 3×3 matrix, so \(C\) is <b>not</b> diagonalizable.</p>
+</details>
+
+<p>Want to see eigenvectors move? Try the interactive <a href="/visualizations/linear-algebra/eigenvectors.html">eigenvector visualization</a>.</p>
+</article>
+
+<section class="cta">
+<h2>Stuck on linear algebra?</h2>
+<p>I teach university math online: calculus, linear algebra, discrete math, differential equations and probability. The first lesson is a free trial.</p>
+<div class="btns">
+<a class="btn primary" href="/tutoring/#book">Book a free trial lesson →</a>
+<a class="btn ghost" href="/self-study/linear-algebra/">Free linear algebra notes</a>
+</div>
+</section>
+
+<section class="card related">
+<h2>More to explore</h2>
+<ul>
+<li><a href="/blog/">All blog posts</a></li>
+<li><a href="/visualizations/linear-algebra/matrix-transformations.html">Matrix transformations (interactive)</a></li>
+<li><a href="/self-study/linear-algebra/">Linear algebra self-study materials</a></li>
+</ul>
+</section>
+</main>
+
+<footer><a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/self-study/">Self-Study</a> · <a href="/tutoring/">Tutoring</a> · SigmaTau</footer>
+<script src="/back.js"></script>
+</body>
+</html>
