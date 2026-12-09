@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Блог: решённые задачи по высшей математике · SigmaTau</title>
+<meta name="description" content="Подробные решения задач и понятные разборы по высшей математике: матанализ, линейная алгебра, дискретная математика, дифференциальные уравнения, теория вероятностей и статистика.">
+<meta name="st-back" content="/ru/">
+<link rel="canonical" href="https://temirkhansmagulov.github.io/blog/ru/">
+<link rel="alternate" hreflang="en" href="https://temirkhansmagulov.github.io/blog/">
+<link rel="alternate" hreflang="ru" href="https://temirkhansmagulov.github.io/blog/ru/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<section class="hero"><div class="in">
+<header class="top">
+<a class="logo" href="/ru/"><span class="mark">σ<sub>τ</sub></span><span><b>Sigma</b><i>Tau</i></span></a>
+<nav class="lang" aria-label="Язык"><a href="/blog/" hreflang="en" lang="en">EN</a><span aria-current="true">RU</span></nav>
+</header>
+<div class="bar"></div>
+<h1>Блог</h1>
+<p class="lead">Решённые задачи и понятные разборы по высшей математике, шаг за шагом.</p>
+</div></section>
+
+<main class="in">
+<div class="filters" role="group" aria-label="Фильтр по предмету">
+<button type="button" data-filter="all" aria-pressed="true">Все</button>
+<button type="button" data-filter="calculus" aria-pressed="false">Матанализ</button>
+<button type="button" data-filter="linear-algebra" aria-pressed="false">Линейная алгебра</button>
+<button type="button" data-filter="discrete-math" aria-pressed="false">Дискретная математика</button>
+<button type="button" data-filter="differential-equations" aria-pressed="false">Дифференциальные уравнения</button>
+<button type="button" data-filter="probability-statistics" aria-pressed="false">Теория вероятностей и статистика</button>
+</div>
+
+<!-- ПОСТЫ: новые сверху. Чтобы добавить пост, скопируйте блок <a class="post"> и вставьте его первым. -->
+<div class="posts">
+
+<a class="post" href="/blog/ru/eigenvalues-eigenvectors-3x3/" data-tag="linear-algebra">
+<span class="tag">Линейная алгебра</span><time class="date" datetime="2026-12-09">9 дек 2026</time>
+<h2>Как найти собственные значения и собственные векторы матрицы 3×3: разбор примера</h2>
+<p>Характеристический многочлен, его корни и собственный вектор для каждого корня. Все шаги расписаны, в конце две задачи для практики.</p>
+<span class="go">Читать →</span>
+</a>
+
+</div>
+<p class="empty" hidden>По этому предмету постов пока нет. Скоро появятся.</p>
+</main>
+
+<footer><a href="/ru/">Главная</a> · <a href="/visualizations/">Визуализации</a> · <a href="/self-study/ru/">Самоподготовка</a> · <a href="/tutoring/ru/">Запись на урок</a> · SigmaTau</footer>
+
+<script>
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  const f = b.dataset.filter; let shown = 0;
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll("a.post").forEach(p => { const ok = f === "all" || p.dataset.tag === f; p.hidden = !ok; shown += ok; });
+  document.querySelector(".empty").hidden = shown > 0;
+}));
+</script>
+<script src="/back.js"></script>
+</body>
+</html>

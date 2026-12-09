@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Как найти собственные значения и собственные векторы матрицы 3×3 (пример с решением) · SigmaTau</title>
+<meta name="description" content="Подробный пример: как найти собственные значения и собственные векторы матрицы 3×3 через характеристический многочлен. Проверка ответа и две задачи с ответами.">
+<link rel="canonical" href="https://temirkhansmagulov.github.io/blog/ru/eigenvalues-eigenvectors-3x3/">
+<link rel="alternate" hreflang="en" href="https://temirkhansmagulov.github.io/blog/eigenvalues-eigenvectors-3x3/">
+<link rel="alternate" hreflang="ru" href="https://temirkhansmagulov.github.io/blog/ru/eigenvalues-eigenvectors-3x3/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Как найти собственные значения и собственные векторы матрицы 3×3">
+<meta property="og:description" content="Разбор примера со всеми шагами, проверкой и задачами для практики.">
+<meta property="og:url" content="https://temirkhansmagulov.github.io/blog/ru/eigenvalues-eigenvectors-3x3/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article",
+ "headline":"Как найти собственные значения и собственные векторы матрицы 3×3: разбор примера",
+ "datePublished":"2026-12-09","dateModified":"2026-12-09","inLanguage":"ru",
+ "author":{"@type":"Person","name":"Темирхан Смагулов","url":"https://temirkhansmagulov.github.io/ru/"},
+ "publisher":{"@type":"Organization","name":"SigmaTau"},
+ "mainEntityOfPage":"https://temirkhansmagulov.github.io/blog/ru/eigenvalues-eigenvectors-3x3/"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+<!-- Формулы (KaTeX): \( ... \) — в строке, $$ ... $$ — отдельной строкой -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('article'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+</head>
+<body>
+<section class="hero"><div class="in">
+<header class="top">
+<a class="logo" href="/ru/"><span class="mark">σ<sub>τ</sub></span><span><b>Sigma</b><i>Tau</i></span></a>
+<nav class="lang" aria-label="Язык"><a href="/blog/eigenvalues-eigenvectors-3x3/" hreflang="en" lang="en">EN</a><span aria-current="true">RU</span></nav>
+</header>
+<div class="bar"></div>
+<h1>Как найти собственные значения и собственные векторы матрицы 3×3: разбор примера</h1>
+<p class="meta"><span class="tag">Линейная алгебра</span><time datetime="2026-12-09">9 дек 2026</time> · 7 мин · Темирхан Смагулов</p>
+</div></section>
+
+<main class="in">
+<article>
+
+<div class="box grey toc"><strong>Содержание</strong>
+<ol>
+<li><a href="#idea">Идея в одной строке</a></li>
+<li><a href="#method">Алгоритм из 3 шагов</a></li>
+<li><a href="#example">Разбор примера</a></li>
+<li><a href="#check">Как проверить ответ</a></li>
+<li><a href="#mistakes">Типичные ошибки</a></li>
+<li><a href="#practice">Задачи для практики</a></li>
+</ol></div>
+
+<h2 id="idea">Идея в одной строке</h2>
+<p>Ненулевой вектор \(v\) называется <b>собственным вектором</b> матрицы \(A\), если \(A\) его только растягивает: \(Av = \lambda v\). Число \(\lambda\) — <b>собственное значение</b>. Перепишем: система \((A-\lambda I)v = 0\) должна иметь ненулевое решение, а это бывает ровно тогда, когда</p>
+$$\det(A-\lambda I) = 0.$$
+
+<h2 id="method">Алгоритм из 3 шагов</h2>
+<ol>
+<li><b>Характеристический многочлен.</b> Считаем \(\det(A-\lambda I)\). Для матрицы 3×3 это многочлен третьей степени от \(\lambda\).</li>
+<li><b>Собственные значения.</b> Решаем \(\det(A-\lambda I)=0\).</li>
+<li><b>Собственные векторы.</b> Для каждого собственного значения решаем \((A-\lambda I)v=0\) методом Гаусса. Подходит любое ненулевое решение.</li>
+</ol>
+
+<h2 id="example">Разбор примера</h2>
+<p>Найдите собственные значения и собственные векторы матрицы</p>
+$$A=\begin{pmatrix}4&0&1\\-2&1&0\\-2&0&1\end{pmatrix}.$$
+
+<h3>Шаг 1: характеристический многочлен</h3>
+$$A-\lambda I=\begin{pmatrix}4-\lambda&0&1\\-2&1-\lambda&0\\-2&0&1-\lambda\end{pmatrix}.$$
+<p>Обозначим этот определитель \(p(\lambda)\) и разложим его по первой строке. Средний член пропадает из-за нуля:</p>
+$$\begin{aligned}p(\lambda)&=(4-\lambda)\begin{vmatrix}1-\lambda&0\\0&1-\lambda\end{vmatrix}\\&\quad+1\cdot\begin{vmatrix}-2&1-\lambda\\-2&0\end{vmatrix}\\&=(4-\lambda)(1-\lambda)^2+2(1-\lambda).\end{aligned}$$
+<div class="box"><strong>Совет: выносите множитель, а не раскрывайте скобки</strong>В обоих слагаемых есть \((1-\lambda)\). Вынесите его, вместо того чтобы перемножать всё в кубический многочлен:</div>
+$$\begin{aligned}p(\lambda)&=(1-\lambda)\big[(4-\lambda)(1-\lambda)+2\big]\\&=(1-\lambda)(\lambda^2-5\lambda+6)\\&=(1-\lambda)(\lambda-2)(\lambda-3).\end{aligned}$$
+
+<h3>Шаг 2: собственные значения</h3>
+$$\lambda_1=1,\qquad \lambda_2=2,\qquad \lambda_3=3.$$
+
+<h3>Шаг 3: собственные векторы</h3>
+<p><b>Для \(\lambda_1=1\):</b></p>
+$$A-I=\begin{pmatrix}3&0&1\\-2&0&0\\-2&0&0\end{pmatrix}.$$
+<p>Из второй строки \(x=0\), тогда из первой \(z=0\). Переменная \(y\) свободная, поэтому</p>
+$$v_1=\begin{pmatrix}0\\1\\0\end{pmatrix}.$$
+
+<p><b>Для \(\lambda_2=2\):</b></p>
+$$A-2I=\begin{pmatrix}2&0&1\\-2&-1&0\\-2&0&-1\end{pmatrix}.$$
+<p>Первая строка: \(2x+z=0\), то есть \(x=-\tfrac{z}{2}\). Вторая строка: \(-2x-y=0\), то есть \(y=-2x=z\). Возьмём \(z=2\), чтобы не было дробей:</p>
+$$v_2=\begin{pmatrix}-1\\2\\2\end{pmatrix}.$$
+
+<p><b>Для \(\lambda_3=3\):</b></p>
+$$A-3I=\begin{pmatrix}1&0&1\\-2&-2&0\\-2&0&-2\end{pmatrix}.$$
+<p>Первая строка: \(x=-z\). Вторая строка: \(y=-x=z\). Возьмём \(z=1\):</p>
+$$v_3=\begin{pmatrix}-1\\1\\1\end{pmatrix}.$$
+
+<h2 id="check">Как проверить ответ</h2>
+<ul>
+<li><b>Проверка через след:</b> сумма собственных значений равна следу. \(1+2+3=6\), и \(\operatorname{tr}A=4+1+1=6\). ✓</li>
+<li><b>Проверка через определитель:</b> произведение собственных значений равно \(\det A\). \(1\cdot2\cdot3=6=\det A\). ✓</li>
+<li><b>Прямая проверка:</b> умножьте. Например, \(Av_3=(4\cdot(-1)+1,\;-2\cdot(-1)+1,\;-2\cdot(-1)+1)^T=(-3,3,3)^T=3v_3\). ✓</li>
+</ul>
+
+<h2 id="mistakes">Типичные ошибки</h2>
+<ul>
+<li>Вычитать \(\lambda\) из всех элементов, а не только из диагональных.</li>
+<li>Раскрыть всё в кубический многочлен и потом мучиться с разложением. Сначала ищите общий множитель.</li>
+<li>Записать нулевой вектор как собственный. Собственный вектор всегда ненулевой.</li>
+<li>Получить систему, у которой есть только нулевое решение. Это значит, что собственное значение найдено неверно: после приведения у \(A-\lambda I\) должна появиться нулевая строка.</li>
+</ul>
+
+<h2 id="practice">Задачи для практики</h2>
+<p><b>1.</b> Найдите собственные значения и собственные векторы матрицы \(B=\begin{pmatrix}2&0&0\\1&3&0\\4&-1&5\end{pmatrix}\).</p>
+<details><summary>Показать ответ</summary>
+<p>\(B\) треугольная, поэтому её собственные значения — диагональные элементы: \(2,\,3,\,5\).</p>
+<p>Собственные векторы: \(\lambda=2:\ (-3,3,5)^T\); \(\lambda=3:\ (0,2,1)^T\); \(\lambda=5:\ (0,0,1)^T\).</p>
+</details>
+
+<p><b>2.</b> Найдите собственные значения и собственные векторы матрицы \(C=\begin{pmatrix}1&1&0\\0&1&0\\0&0&2\end{pmatrix}\). Можно ли её диагонализировать?</p>
+<details><summary>Показать ответ</summary>
+<p>Собственные значения: \(\lambda=1\) (кратности 2) и \(\lambda=2\).</p>
+<p>Для \(\lambda=1\) есть только один независимый собственный вектор, \((1,0,0)^T\). Для \(\lambda=2\): \((0,0,1)^T\).</p>
+<p>Получается всего 2 независимых собственных вектора для матрицы 3×3, поэтому \(C\) <b>не</b> диагонализируема.</p>
+</details>
+
+<p>Хотите увидеть, как двигаются собственные векторы? Попробуйте <a href="/visualizations/linear-algebra/eigenvectors.html">интерактивную визуализацию</a> (на английском).</p>
+</article>
+
+<section class="cta">
+<h2>Трудно с линейной алгеброй?</h2>
+<p>Я онлайн преподаю высшую математику: матанализ, линейную алгебру, дискретную математику, дифференциальные уравнения и теорию вероятностей. Первый урок — бесплатный пробный.</p>
+<div class="btns">
+<a class="btn primary" href="/tutoring/ru/#book">Записаться на бесплатный урок →</a>
+<a class="btn ghost" href="/self-study/ru/linear-algebra/">Бесплатные материалы по линейной алгебре</a>
+</div>
+</section>
+
+<section class="card related">
+<h2>Ещё по теме</h2>
+<ul>
+<li><a href="/blog/ru/">Все посты блога</a></li>
+<li><a href="/visualizations/linear-algebra/matrix-transformations.html">Линейные преобразования (интерактивно)</a></li>
+<li><a href="/self-study/ru/linear-algebra/">Материалы для самоподготовки по линейной алгебре</a></li>
+</ul>
+</section>
+</main>
+
+<footer><a href="/ru/">Главная</a> · <a href="/blog/ru/">Блог</a> · <a href="/self-study/ru/">Самоподготовка</a> · <a href="/tutoring/ru/">Запись на урок</a> · SigmaTau</footer>
+<script src="/back.js"></script>
+</body>
+</html>

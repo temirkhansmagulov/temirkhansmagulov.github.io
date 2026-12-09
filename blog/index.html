@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Blog: University Math Solved Problems and Guides · SigmaTau</title>
+<meta name="description" content="Step-by-step solved problems and study guides for university mathematics: calculus, linear algebra, discrete math, differential equations, probability and statistics.">
+<link rel="canonical" href="https://temirkhansmagulov.github.io/blog/">
+<link rel="alternate" hreflang="en" href="https://temirkhansmagulov.github.io/blog/">
+<link rel="alternate" hreflang="ru" href="https://temirkhansmagulov.github.io/blog/ru/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body>
+<section class="hero"><div class="in">
+<header class="top">
+<a class="logo" href="/"><span class="mark">σ<sub>τ</sub></span><span><b>Sigma</b><i>Tau</i></span></a>
+<nav class="lang" aria-label="Language"><span aria-current="true">EN</span><a href="/blog/ru/" hreflang="ru" lang="ru">RU</a></nav>
+</header>
+<div class="bar"></div>
+<h1>Blog</h1>
+<p class="lead">Solved problems and clear guides for university mathematics, step by step.</p>
+</div></section>
+
+<main class="in">
+<div class="filters" role="group" aria-label="Filter by subject">
+<button type="button" data-filter="all" aria-pressed="true">All</button>
+<button type="button" data-filter="calculus" aria-pressed="false">Calculus</button>
+<button type="button" data-filter="linear-algebra" aria-pressed="false">Linear Algebra</button>
+<button type="button" data-filter="discrete-math" aria-pressed="false">Discrete Math</button>
+<button type="button" data-filter="differential-equations" aria-pressed="false">Differential Equations</button>
+<button type="button" data-filter="probability-statistics" aria-pressed="false">Probability &amp; Statistics</button>
+</div>
+
+<!-- POSTS: newest first. To add a post, copy one <a class="post"> block and put it at the top. -->
+<div class="posts">
+
+<a class="post" href="/blog/eigenvalues-eigenvectors-3x3/" data-tag="linear-algebra">
+<span class="tag">Linear Algebra</span><time class="date" datetime="2026-12-09">9 Dec 2026</time>
+<h2>How to Find Eigenvalues and Eigenvectors of a 3×3 Matrix: Worked Example</h2>
+<p>The characteristic polynomial, its roots, and one eigenvector for each root, with every step shown and two practice problems.</p>
+<span class="go">Read →</span>
+</a>
+
+</div>
+<p class="empty" hidden>No posts on this subject yet. Coming soon.</p>
+</main>
+
+<footer><a href="/">Home</a> · <a href="/visualizations/">Visualizations</a> · <a href="/self-study/">Self-Study</a> · <a href="/tutoring/">Tutoring</a> · SigmaTau</footer>
+
+<script>
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  const f = b.dataset.filter; let shown = 0;
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll("a.post").forEach(p => { const ok = f === "all" || p.dataset.tag === f; p.hidden = !ok; shown += ok; });
+  document.querySelector(".empty").hidden = shown > 0;
+}));
+</script>
+<script src="/back.js"></script>
+</body>
+</html>
