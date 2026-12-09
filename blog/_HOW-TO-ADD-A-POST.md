@@ -21,7 +21,8 @@
    `data-tag` must be one of: `calculus`, `linear-algebra`, `discrete-math`,
    `differential-equations`, `probability-statistics`.
 
-4. **Update the sitemap**: run `python3 _make-sitemap.py` in the repo root, then commit.
+4. **Sitemap**: nothing to do. After you push to `main`, the "Update sitemap" GitHub Action
+   rebuilds `sitemap.xml` and commits it. (To do it by hand: `python3 _make-sitemap.py`.)
 
 5. **Ask search engines to crawl it**: Google Search Console → URL inspection → Request indexing;
    Yandex Webmaster → Индексирование → Переобход страниц.
