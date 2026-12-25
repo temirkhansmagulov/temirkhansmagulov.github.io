@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Учёба: Темирхан Смагулов</title>
+<meta name="description" content="Учебные проекты Темирхана Смагулова: онлайн-оплата, вход без пароля и популярные приложения.">
+<link rel="canonical" href="https://temirkhansmagulov.github.io/ru/learning/">
+<link rel="alternate" hreflang="en" href="https://temirkhansmagulov.github.io/learning/">
+<link rel="alternate" hreflang="ru" href="https://temirkhansmagulov.github.io/ru/learning/">
+<link rel="stylesheet" href="/portfolio.css">
+</head>
+<body>
+<header class="wrap"><nav class="bar"><a class="me" href="/ru/">Темирхан Смагулов</a><a href="/ru/tutoring/">Репетиторство</a><a href="/ru/freelance/">Фриланс</a><a href="/ru/career/">Карьера</a><a href="/ru/science/">Наука</a><a href="/ru/learning/" aria-current="page">Учёба</a><a href="/ru/projects/">Для души</a><a href="/learning/" hreflang="en" lang="en">English</a></nav></header>
+<main>
+<div class="wrap lead"><h1>Учёба</h1><p class="intro">Эти проекты я делаю только ради учёбы. Каждый берёт один вопрос и отвечает на него работающим кодом.</p></div>
+<section class="project wrap learn" id="payments"><h2>Онлайн-оплата</h2><div class="row"><h3>Вопрос</h3><div><p>Откуда магазин знает, что оплата действительно прошла?</p></div></div><div class="row"><h3>Что сделано</h3><div><p>Небольшой магазин со встроенным учебным платёжным сервисом, чтобы видеть обе стороны платежа. Подключение к тестовой среде Halyk Bank написано, но на сервере банка ещё не проверено.</p></div></div><div class="row"><h3>Главные идеи</h3><div><ul><li>Цена хранится на сервере, а не в браузере.</li><li>Возврат на страницу магазина ничего не доказывает. Доказывает только проверенное сообщение между серверами.</li><li>Одно подтверждение может прийти дважды, и повтор не должен ничего менять.</li><li>Номера карт остаются у платёжного сервиса.</li></ul></div></div><div class="row"><h3>Что дальше</h3><div><p>Возвраты, двухэтапная оплата и третий платёжный сервис.</p></div></div><p><a href="https://github.com/temirkhansmagulov/Payment-Learn">Код на GitHub</a></p></section>
+<section class="project wrap learn" id="login"><h2>Вход без пароля</h2><div class="row"><h3>Вопрос</h3><div><p>Как сайт узнаёт человека, если не хранит пароль?</p></div></div><div class="row"><h3>Что сделано</h3><div><p>Небольшой сайт с двумя способами входа, через Google и по одноразовому коду из письма, и настройками, где можно позже подключить Google. За вход отвечает Supabase.</p></div></div><div class="row"><h3>Главные идеи</h3><div><ul><li>Личность подтверждает Google или код из письма. Сайт хранит сессию, а не пароль.</li><li>Правила доступа находятся в базе данных, поэтому каждый видит только свои записи.</li><li>У одного аккаунта может быть несколько подтверждённых способов входа.</li></ul></div></div><div class="row"><h3>Что дальше</h3><div><p>Такой же вход без Supabase, чтобы понять, что он делает внутри.</p></div></div><p><a href="https://github.com/temirkhansmagulov/Authorization_learn">Код на GitHub</a></p></section>
+<article class="project wrap" id="next"><h2>Дальше: повторить популярные приложения</h2><p>Хочу повторить приложения вроде Telegram, Instagram и Uber, чтобы понять, как устроены большие системы.</p><ul><li>Сначала читать открытый код.</li><li>До публикации проверять на смоделированных пользователях, данных и деньгах.</li><li>Самому вести журналы и мониторинг и по этим данным решать, что менять.</li></ul></article>
+
+</main>
+<footer class="wrap">© Темирхан Смагулов, Астана</footer>
+</body>
+</html>

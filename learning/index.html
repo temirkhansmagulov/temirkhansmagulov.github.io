@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Learning: Temirkhan Smagulov</title>
+<meta name="description" content="Learning projects by Temirkhan Smagulov: online payments, login without passwords and rebuilding popular apps.">
+<link rel="canonical" href="https://temirkhansmagulov.github.io/learning/">
+<link rel="alternate" hreflang="en" href="https://temirkhansmagulov.github.io/learning/">
+<link rel="alternate" hreflang="ru" href="https://temirkhansmagulov.github.io/ru/learning/">
+<link rel="stylesheet" href="/portfolio.css">
+</head>
+<body>
+<header class="wrap"><nav class="bar"><a class="me" href="/">Temirkhan Smagulov</a><a href="/tutoring/">Tutoring</a><a href="/freelance/">Freelance</a><a href="/career/">Career</a><a href="/science/">Science</a><a href="/learning/" aria-current="page">Learning</a><a href="/projects/">Fun projects</a><a href="/ru/learning/" hreflang="ru" lang="ru">Русский</a></nav></header>
+<main>
+<div class="wrap lead"><h1>Learning</h1><p class="intro">I build these projects only to learn. Each one takes a single question and answers it in working code.</p></div>
+<section class="project wrap learn" id="payments"><h2>Online payments</h2><div class="row"><h3>Question</h3><div><p>How does a shop know that a payment really happened?</p></div></div><div class="row"><h3>What I built</h3><div><p>A small shop with a fake payment provider built in, so both sides of a payment are visible. An adapter for Halyk Bank’s test environment is written, but it hasn’t been run against the bank’s server yet.</p></div></div><div class="row"><h3>Ideas inside</h3><div><ul><li>The price lives on the server, never in the browser.</li><li>Returning to the shop page proves nothing. Only a verified message between servers does.</li><li>The same confirmation can arrive twice, so repeats must be harmless.</li><li>Card numbers stay with the provider.</li></ul></div></div><div class="row"><h3>Try next</h3><div><p>Refunds, two-stage payments and a third payment provider.</p></div></div><p><a href="https://github.com/temirkhansmagulov/Payment-Learn">Code on GitHub</a></p></section>
+<section class="project wrap learn" id="login"><h2>Login without passwords</h2><div class="row"><h3>Question</h3><div><p>How can a site recognise a person without storing a password?</p></div></div><div class="row"><h3>What I built</h3><div><p>A small site with two ways to sign in, Google and a one-time email code, and account settings where Google can be connected later. Supabase handles the sign-in.</p></div></div><div class="row"><h3>Ideas inside</h3><div><ul><li>Google or the email code proves who you are. The site then keeps a session, not a password.</li><li>Access rules live in the database, so each person can reach only their own rows.</li><li>One account can have several verified ways to sign in.</li></ul></div></div><div class="row"><h3>Try next</h3><div><p>The same login without Supabase, to see what it does behind the scenes.</p></div></div><p><a href="https://github.com/temirkhansmagulov/Authorization_learn">Code on GitHub</a></p></section>
+<article class="project wrap" id="next"><h2>Next: rebuilding popular apps</h2><p>I want to recreate apps such as Telegram, Instagram and Uber to understand how large applications are made.</p><ul><li>Read open-source code first.</li><li>Test with simulated users, data and money before publishing.</li><li>Log and monitor the app myself, and decide what to change from that data.</li></ul></article>
+
+</main>
+<footer class="wrap">© Temirkhan Smagulov, Astana</footer>
+</body>
+</html>

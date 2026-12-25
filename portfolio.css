@@ -1,4 +1,4 @@
-/* Main site pages: home, /freelance/, /career/, /science/, /projects/, their /ru/ versions and 404.html.
+/* Main site pages: home, /freelance/, /career/, /science/, /learning/, /projects/, their /ru/ versions and 404.html.
    SigmaTau (tutoring) pages do not use this file. */
 @import url("https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap");
 :root{--ink:#18302F;--muted:#536866;--line:#CBD8D5;--mist:#EDF3F1;--pine:#0B6157;--sun:#F2B632}
@@ -60,5 +60,8 @@ figcaption{color:var(--muted);font-size:15px;margin-top:10px}
 .project img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin-top:26px}
 .project li{margin-block:6px}
 .project .with{color:var(--muted)}
+.learn .row{padding-block:20px}
+.learn .row ul{margin:0;padding-left:20px}
+.learn h3{font-size:19px}
 footer{color:var(--muted);font-size:15px;padding-block:26px 40px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
