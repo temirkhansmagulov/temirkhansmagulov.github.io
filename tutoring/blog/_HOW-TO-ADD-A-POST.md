@@ -3,8 +3,8 @@
 (Files whose names start with `_` are not published by GitHub Pages, so this note stays private.)
 
 1. **Copy the sample post folder**
-   - English: copy `blog/eigenvalues-eigenvectors-3x3/` → `blog/your-new-slug/`
-   - Russian: copy `blog/ru/eigenvalues-eigenvectors-3x3/` → `blog/ru/your-new-slug/`
+   - English: copy `tutoring/blog/eigenvalues-eigenvectors-3x3/` → `tutoring/blog/your-new-slug/`
+   - Russian: copy `ru/tutoring/blog/eigenvalues-eigenvectors-3x3/` → `ru/tutoring/blog/your-new-slug/`
    - Slug: short, lowercase, hyphens, matching what people search, e.g. `integration-by-parts-examples`.
 
 2. **Edit the new `index.html`** (search the file for the old slug and replace every match):
@@ -15,7 +15,7 @@
    - The `<article>`: write your content. Math: `\( ... \)` inline, `$$ ... $$` on its own line.
    - The call-to-action box and "More to explore" links (point them to the right subject).
 
-3. **List it on the blog page**: in `blog/index.html` (and `blog/ru/index.html`), copy one
+3. **List it on the blog page**: in `tutoring/blog/index.html` (and `ru/tutoring/blog/index.html`), copy one
    `<a class="post">` block, put it at the top of `<div class="posts">`, and change the link,
    `data-tag`, date, title and summary.
    `data-tag` must be one of: `calculus`, `linear-algebra`, `discrete-math`,

@@ -14,6 +14,8 @@ for p in sorted(root.rglob("*.html")):
     rel = p.relative_to(root)
     if any(part.startswith((".", "_")) or part in SKIP for part in rel.parts):
         continue
+    if rel.name == "404.html" or "<!-- REDIRECT" in p.read_text(encoding="utf-8")[:400]:
+        continue  # moved pages only forward to their new address
     path = "/" + str(rel.as_posix())
     if path.endswith("index.html"):
         path = path[: -len("index.html")]

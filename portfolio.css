@@ -1,0 +1,64 @@
+/* Main site pages: home, /freelance/, /career/, /science/, /projects/, their /ru/ versions and 404.html.
+   SigmaTau (tutoring) pages do not use this file. */
+@import url("https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap");
+:root{--ink:#18302F;--muted:#536866;--line:#CBD8D5;--mist:#EDF3F1;--pine:#0B6157;--sun:#F2B632}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 "Golos Text",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:22px}
+a{color:var(--pine);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:3px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding-block:20px;font-size:16px}
+.bar a{color:var(--ink);text-decoration:none;padding-block:6px}
+.bar a:hover,.bar a[aria-current]{text-decoration:underline}
+.bar .me{font-weight:600;margin-right:auto}
+h1,h2,h3{font-weight:600;line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6.2vw,66px)}
+h2{font-size:clamp(28px,3.6vw,38px)}
+h3{font-size:23px;letter-spacing:-.01em}
+.intro{font-size:19px;max-width:34em;margin:22px 0 0}
+.hero{display:grid;gap:44px;padding-block:44px 76px}
+@media(min-width:900px){.hero{grid-template-columns:1fr 1fr;gap:64px;align-items:start;padding-block:48px 84px}}
+.doors{list-style:none;margin:34px 0 0;padding:0}
+.doors li{border-top:1px solid var(--line)}
+.doors a{display:block;padding:14px 0;color:var(--ink);text-decoration:none}
+.doors b{font-weight:600;font-size:21px;color:var(--pine);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.doors a:hover b{text-decoration-thickness:3px}
+.doors span{display:block;color:var(--muted);font-size:16px}
+.solid{background:var(--pine);color:#fff;text-decoration:none;font-weight:500;padding:12px 20px;border-radius:6px}
+.solid:hover{background:var(--ink)}
+.map{margin:0}
+.hero>*,.row>*,.two>*{min-width:0}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.map select{font:inherit;font-weight:500;color:var(--ink);background:#fff;border:0;border-bottom:2px solid var(--sun);padding:6px 4px;max-width:100%;min-height:40px;cursor:pointer}
+.need{margin:8px 0 6px;min-height:6.4em;line-height:1.5}
+.need strong{font-weight:500}
+.map svg{display:block;width:100%;height:auto}
+.edges path{fill:none;stroke:var(--line);stroke-width:1.5}
+.edges path.on{stroke:var(--pine);stroke-width:3}
+.nodes g{cursor:pointer}
+.hit{fill:transparent}
+.dot{pointer-events:none;fill:#fff;stroke:#8DA39F;stroke-width:2}
+.nodes g:hover .dot{stroke:var(--ink);stroke-width:3}
+.nodes .on .dot{fill:var(--pine);stroke:var(--pine)}
+.nodes .pick .dot{fill:var(--sun);stroke:var(--ink);stroke-width:2.5;r:9px}
+figcaption{color:var(--muted);font-size:15px;margin-top:10px}
+.sec{border-top:1px solid var(--line);padding-block:56px}
+.row{padding-block:28px}
+.row+.row{border-top:1px solid var(--line)}
+.row:first-of-type{margin-top:12px}
+.row p{margin:8px 0 0;max-width:42em}
+.row .with{color:var(--muted);font-size:16px}
+@media(min-width:800px){.row{display:grid;grid-template-columns:19em 1fr;gap:40px}.row p:first-child{margin-top:0}}
+.two{display:grid;gap:40px}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr;gap:64px}}
+.two p{margin:14px 0 0}
+.project{padding-block:52px;border-top:1px solid var(--line);scroll-margin-top:10px}
+.lead{padding-block:40px 48px}
+.project p,.project ul{max-width:42em}
+.project img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin-top:26px}
+.project li{margin-block:6px}
+.project .with{color:var(--muted)}
+footer{color:var(--muted);font-size:15px;padding-block:26px 40px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

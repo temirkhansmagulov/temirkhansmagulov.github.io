@@ -7,468 +7,61 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Tutoring · SigmaTau</title>
-<meta name="description" content="Online university math tutoring in English and Russian: Calculus, Linear Algebra, Discrete Math, Differential Equations, Probability & Statistics. Free trial lesson.">
+<title>SigmaTau: Online University Math Tutoring</title>
+<script>/* Old links such as /tutoring/#book: that page is now /tutoring/book/ */
+if(/^#(book|about|lessons|prices|policies|reviews|faq|contacts|hours)$/.test(location.hash))location.replace("/tutoring/book/"+location.search+location.hash);</script>
+<script>/* Old links such as /tutoring/#book: that page is now /tutoring/book/ */
+if(/^#(book|about|lessons|prices|policies|reviews|faq|contacts|hours)$/.test(location.hash))location.replace("/tutoring/book/"+location.search+location.hash);</script>
+<meta name="description" content="Online university math tutoring in English and Russian, interactive visualizations and free self-study materials.">
 <link rel="alternate" hreflang="en" href="https://temirkhansmagulov.github.io/tutoring/">
-<link rel="alternate" hreflang="ru" href="https://temirkhansmagulov.github.io/tutoring/ru/">
+<link rel="alternate" hreflang="ru" href="https://temirkhansmagulov.github.io/ru/tutoring/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#111111;--red:#E63946;--paper:#F2F3F5;--grey:#6B7280;--line:#D9DCE1;--tint:#FDECEE}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
-.in{max-width:760px;margin:0 auto}
-a{color:var(--red)}
-
-/* ---------- Placeholders: search this file for "PLACEHOLDER" ---------- */
-.ph{display:inline-block;border:2px dashed var(--red);background:var(--tint);color:var(--red);border-radius:8px;padding:1px 9px;font-size:.92em;font-weight:500}
-.ph-block{display:flex;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--red);background:var(--tint);color:var(--red);border-radius:12px;padding:18px;font-size:14px;font-weight:500;min-height:130px}
-
-/* ---------- Hero ---------- */
-.hero{background:var(--ink);color:#fff;padding:22px 18px 32px}
+:root{--ink:#111111;--red:#E63946;--paper:#F2F3F5;--grey:#6B7280;--line:#D9DCE1}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:#fff;font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+.in{width:100%;max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:22px 0}
+.logo{display:flex;align-items:baseline;gap:8px;font-size:17px}
+.mark{font-family:"Times New Roman",serif;font-style:italic;font-weight:700;font-size:26px;line-height:1}
+.mark sub{color:var(--red);font-size:16px;margin-left:1px}
+.logo b{font-weight:500}.logo i{font-style:normal;font-weight:300;color:var(--red)}
+main{flex:1;display:flex;align-items:center;padding:30px 0 50px}
+.bar{width:44px;height:6px;background:var(--red);margin-bottom:16px}
+h1{font-size:clamp(36px,9vw,60px);font-weight:500;line-height:1.05;margin:0}
+.role{color:#B8BCC4;font-size:clamp(15px,3.6vw,18px);margin:14px 0 30px;max-width:560px;line-height:1.55}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;font-size:15px;font-weight:500;text-decoration:none}
+.primary{background:var(--red);color:#fff}
+.ghost{border:1px solid #3A3A3A;color:#fff}
+@media(hover:hover){.primary:hover{background:#cf2f3c}.ghost:hover{border-color:#777}}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .lang{display:flex;border:1px solid #3A3A3A;border-radius:20px;overflow:hidden;font-size:13px;font-weight:500}
 .lang a,.lang span{padding:6px 12px;text-decoration:none;color:#B8BCC4}
 .lang span{background:#fff;color:var(--ink)}
 .lang a:hover{color:#fff}
-.logo{display:flex;align-items:baseline;gap:8px;font-size:17px;color:#fff;text-decoration:none;width:max-content}
-.mark{font-family:"Times New Roman",serif;font-style:italic;font-weight:700;font-size:26px;line-height:1}
-.mark sub{color:var(--red);font-size:16px;margin-left:1px}
-.logo b{font-weight:500}.logo i{font-style:normal;font-weight:300;color:var(--red)}
-.bar{width:40px;height:6px;background:var(--red);margin:38px 0 12px}
-h1{font-size:clamp(30px,7vw,44px);font-weight:500;line-height:1.08;margin:0}
-.lead{color:#B8BCC4;font-size:15px;margin:12px 0 0;max-width:560px;line-height:1.55}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.tags span{font-size:12.5px;color:#B8BCC4;border:1px solid #3A3A3A;border-radius:20px;padding:5px 11px}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.jump a{color:#fff;text-decoration:none;font-size:13.5px;border:1px solid #3A3A3A;border-radius:20px;padding:8px 14px}
-
-/* ---------- Cards ---------- */
-main{padding:20px 18px 34px;display:grid;gap:14px}
-section.card{background:#fff;border-radius:16px;padding:20px 18px;scroll-margin-top:12px}
-.num{display:inline-block;color:var(--red);font-weight:500;font-size:13px;margin-bottom:4px}
-h2{font-size:22px;font-weight:500;margin:0 0 4px}
-h3{font-size:16px;font-weight:500;margin:20px 0 10px}
-.sub{color:var(--grey);font-size:14px;margin:0 0 16px;line-height:1.5}
-p.body{font-size:15px;margin:0 0 10px}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;font:inherit;font-size:15px;font-weight:500;text-decoration:none;border:0}
-.primary{background:var(--red);color:#fff}
-.ghost{border:1px solid #3A3A3A;color:#fff}
-.outline{border:1px solid var(--line);color:var(--ink);background:#fff}
-@media(hover:hover){.primary:hover{background:#cf2f3c}.ghost:hover{border-color:#777}.outline:hover{border-color:var(--ink)}}
-.primary[aria-disabled="true"]{background:#E5E7EB;color:var(--grey);pointer-events:none}
-.soon{display:inline-block;font-size:12px;color:var(--grey);margin-left:10px}
-
-/* About */
-.about{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:start}
-.about .photo{width:150px;height:150px;border-radius:50%;min-height:0}
-@media(max-width:560px){.about{grid-template-columns:1fr}.about .photo{margin:0 auto}}
-
-/* Small tiles */
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.tile{border:1px solid var(--line);border-radius:12px;padding:14px}
-.tile .k{color:var(--red);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
-.tile b{display:block;font-weight:500;font-size:15px;margin:2px 0 4px}
-.tile p{margin:0;color:var(--grey);font-size:13.5px;line-height:1.45}
-
-/* Prices */
-.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
-.price{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column}
-.price.main{border:2px solid var(--ink)}
-.price .name{font-weight:500;font-size:15px}
-.price .amt{font-size:26px;font-weight:600;margin:6px 0 2px}
-.price .amt small{font-size:14px;font-weight:400;color:var(--grey)}
-.price ul{list-style:none;padding:0;margin:8px 0 14px;font-size:13.5px;color:var(--grey)}
-.price li{padding:3px 0}
-.price li::before{content:"✓ ";color:var(--red);font-weight:600}
-.price .btn{margin-top:auto;min-height:44px;font-size:14px}
-.intensive{margin-top:10px}
-.intensive ul{columns:2;column-gap:24px}
-@media(max-width:560px){.intensive ul{columns:1}}
-.intensive .btn{align-self:flex-start;padding-left:22px;padding-right:22px}
-.badge{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:500;border-radius:20px;padding:2px 9px;margin-left:6px;vertical-align:middle}
-
-/* Policies */
-.policy{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
-.policy > div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.policy ul{margin:0;padding-left:18px;font-size:14px}
-.policy li{margin:7px 0;color:var(--grey)}
-.policy li b{color:var(--ink);font-weight:500}
-
-/* Reviews */
-.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.reviews img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
-
-/* FAQ */
-details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:8px}
-summary{cursor:pointer;font-weight:500;font-size:15px;list-style:none;position:relative;padding-right:26px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:0;top:-3px;font-size:21px;color:var(--red)}
-details[open] summary::after{content:"–"}
-details p{margin:8px 0 0;color:var(--grey);font-size:14px}
-
-/* ---------- Old booking-page elements ---------- */
-ul.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
-ul.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:14px;color:var(--grey);line-height:1.45}
-ul.steps b{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:500}
-.contacts{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:520px){.contacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.contact{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;min-height:64px}
-a.contact:active{transform:scale(.98)}
-.ic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500}
-.contact small{display:block;color:var(--grey);font-size:12px}
-.contact span.v{font-size:15px;font-weight:500;overflow-wrap:break-word}
-.contact > div{min-width:0}
-.contact.email{grid-column:1/-1}
-.contact.empty{border-style:dashed;background:#FAFAFB}
-.contact.empty .ic{background:#C5C9D0}
-.contact.empty span.v{color:var(--grey);font-weight:400;font-size:14px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:11px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-weight:500;width:34%}
-td{color:var(--ink)}
-td.off{color:var(--grey)}
-tr:last-child th,tr:last-child td{border-bottom:0}
-.slot{display:inline-block;background:var(--tint);color:var(--red);border-radius:7px;padding:3px 9px;margin:0 6px 6px 0;font-size:13px;white-space:nowrap}
-.tzswitch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.tzbtn{border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;padding:7px 14px;border-radius:20px;cursor:pointer}
-.tzbtn.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.note{color:var(--grey);font-size:12.5px;margin:12px 0 0}
-footer{text-align:center;color:var(--grey);font-size:12px;padding:0 0 26px}
 footer a{color:inherit}
+footer{color:#9CA0A8;font-size:12px;padding:18px 0 22px}
+.st-back-wrap{width:100%;max-width:760px;margin:0 auto;padding:16px 20px 0}
+.st-back{margin-bottom:0!important}
 </style>
 </head>
 <body>
-<!--
-  There is a RUSSIAN VERSION at /tutoring/ru/index.html. When you change prices, hours,
-  contacts or the form link, change them in BOTH files.
-
-  HOW TO EDIT THIS PAGE
-  1. Booking form link, contacts and regular hours: edit the "TUTORING SETTINGS" block at the bottom of this file.
-     Leave a value empty ("") and the page shows "Coming soon" for it.
-  2. Everything else you still need to fill in is shown on the page as a red dashed box,
-     and marked with "PLACEHOLDER" in a comment here. Search this file for PLACEHOLDER.
--->
-<section class="hero"><div class="in">
-<header class="top">
-<a class="logo" href="../"><span class="mark">σ<sub>τ</sub></span><span><b>Sigma</b><i>Tau</i></span></a>
-<nav class="lang" aria-label="Language"><span aria-current="true">EN</span><a href="ru/" hreflang="ru" lang="ru">RU</a></nav>
-</header>
+<header><div class="in top"><div class="logo"><span class="mark">σ<sub>τ</sub></span><span><b>Sigma</b><i>Tau</i></span></div><nav class="lang" aria-label="Language"><span aria-current="true">EN</span><a href="/ru/tutoring/" hreflang="ru" lang="ru">RU</a></nav></div></header>
+<main><div class="in">
 <div class="bar"></div>
-<h1>University math,<br>explained until it clicks.</h1>
-<p class="lead">Online tutoring in Calculus, Linear Algebra, Discrete Math, Differential Equations and Probability &amp; Statistics — in English or Russian.</p>
-<div class="cta-row">
-<a class="btn primary" href="#book">Book a free trial lesson →</a>
-<a class="btn ghost" href="#prices">See prices</a>
+<h1>SigmaTau</h1>
+<p class="role">Online university math tutoring in English and Russian, interactive visualizations and free study materials. Taught by Temirkhan Smagulov.</p>
+<div class="links">
+<a class="btn primary" href="/tutoring/book/">Book a lesson →</a>
+<a class="btn ghost" href="/tutoring/visualizations/">Visualizations</a>
+<a class="btn ghost" href="/tutoring/self-study/">Self-Study</a>
+<a class="btn ghost" href="/tutoring/blog/">Blog</a>
 </div>
-<nav class="jump" aria-label="On this page"><a href="#about">About</a><a href="#lessons">Lessons</a><a href="#prices">Prices</a><a href="#policies">Policies</a><a href="#faq">FAQ</a><a href="#contacts">Contacts</a></nav>
-</div></section>
-
-<main class="in">
-
-<!-- ===================== ABOUT ===================== -->
-<section class="card" id="about">
-<span class="num">01</span>
-<h2>About me</h2>
-<div class="about" style="margin-top:14px">
-<img class="photo" src="photo-2.jpg" alt="Temirkhan Smagulov" width="150" height="150" style="object-fit:cover">
-<div>
-<p class="body">I've been tutoring since 2018 — first high school students, and since last year university students taking core math courses. Over those years I've learned where students usually get stuck, and that memorising steps doesn't get them unstuck — understanding does.</p>
-<p class="body">So every lesson has two parts: first we break the topic down until the idea behind it is clear, then we solve problems together. I don't just show solutions; I ask questions that lead you to find the next step yourself, so by the end you can solve problems on your own — in the exam, too.</p>
-</div>
-</div>
-</section>
-
-<!-- ===================== LESSONS ===================== -->
-<section class="card" id="lessons">
-<span class="num">02</span>
-<h2>How lessons work</h2>
-<p class="sub">Calculus · Linear Algebra · Discrete Math · Differential Equations · Probability &amp; Statistics</p>
-<div class="tiles">
-<div class="tile"><span class="k">Format</span><b>Online, on Google Meet</b><p>Lessons in English or Russian.</p></div>
-<div class="tile"><span class="k">Part 1</span><b>Topic breakdown</b><p>The key ideas, why they work, and how they connect to what you already know.</p></div>
-<div class="tile"><span class="k">Part 2</span><b>Solving problems together</b><p>A Socratic dialogue — I ask, you reason, and we reach the answer step by step.</p></div>
-</div>
-<h3>What you get</h3>
-<div class="tiles">
-<div class="tile"><b>Personal Moodle account</b><p>All your materials and quizzes in one place.</p></div>
-<div class="tile"><b>Quizzes with topic diagnosis</b><p>See exactly which topics you've mastered and which need more work.</p></div>
-<div class="tile"><b>Presentations</b><p>Clear slides for every topic we cover.</p></div>
-<div class="tile"><b>Mobile notes</b><p>Notes formatted to read comfortably on your phone.</p></div>
-<div class="tile"><b>Worksheets</b><p>Practice problems with answers.</p></div>
-<div class="tile"><b>Interactive visualizations</b><p>Custom visuals that make abstract ideas easy to see. <a href="../visualizations/">Try them →</a></p></div>
-</div>
-</section>
-
-<!-- ===================== PRICES ===================== -->
-<section class="card" id="prices">
-<span class="num">03</span>
-<h2>Prices</h2>
-<p class="sub">All prices are per hour.</p>
-<div class="prices">
-<div class="price">
-<span class="name">Trial lesson</span>
-<span class="amt">Free</span>
-<ul><li>30 minutes</li><li>Goals and level check</li><li>A study plan for you</li></ul>
-<a class="btn outline" href="#book">Book a trial</a>
-</div>
-<div class="price main">
-<span class="name">Individual</span>
-<span class="amt">10,000 ₸ <small>/ hour</small></span>
-<ul><li>One-on-one, tailored to your course</li><li>Any day of the week — <a href="#contacts">message me</a> to book</li><li>Pay after each lesson, nothing upfront</li></ul>
-<a class="btn primary" href="#book">Start with a free trial</a>
-</div>
-<div class="price">
-<span class="name">Small group</span>
-<span class="amt">7,000 ₸ <small>/ hour</small></span>
-<ul><li>2–4 classmates from the same course</li><li>Fixed curriculum and schedule</li><li>Paid monthly, upfront:<br>8 lessons (light) = 56,000&nbsp;₸<br>16 lessons (recommended) = 112,000&nbsp;₸</li></ul>
-<a class="btn outline" href="#book">Book together</a>
-</div>
-<div class="price">
-<span class="name">Group<span class="badge">Coming soon</span></span>
-<span class="amt">5,000 ₸ <small>/ hour</small></span>
-<ul><li>Up to 8 students</li><li>Fixed curriculum and schedule</li>
-<li>Paid monthly, upfront:<br>8 lessons (light) = 40,000&nbsp;₸<br>16 lessons (recommended) = 80,000&nbsp;₸</li></ul>
-<!-- PLACEHOLDER: waitlist link (e.g. a Google Form) — replace href="#" -->
-<a class="btn outline" href="#">Join the waitlist</a>
-</div>
-</div>
-<h3>How many hours a week?</h3>
-<div class="tiles">
-<div class="tile"><span class="k">Recommended</span><b>4 hours a week</b><p>Full lectures and practice: we go through the material together, then solve problems.</p></div>
-<div class="tile"><span class="k">Light</span><b>2 hours a week</b><p>Practice only: you study the material at home from my notes and slides, and lessons are for problems and questions.</p></div>
-</div>
-<h3>Sunday exam intensive</h3>
-<div class="price intensive">
-<span class="name">One-time exam preparation<span class="badge">Before exams</span></span>
-<span class="amt">12,000 ₸ <small>/ 4 hours (3,000 ₸ per hour)</small></span>
-<p class="sub" style="margin:4px 0 0">A single 4-hour session before a midterm or final for a specific course. Pay once, no subscription.</p>
-<ul><li><b>4–10 students</b> — limited seats</li><li>Sunday, 09:00–13:00 (Astana time), with breaks</li><li>Review of the key exam topics</li><li>A timed mock exam, then we go through it together</li><li>Summary sheet and mock exam with solutions</li><li>Paid upfront; full refund if fewer than 4 sign up</li></ul>
-<a class="btn outline" href="#contacts">Ask about the next intensive</a>
-</div>
-</section>
-
-<!-- ===================== POLICIES ===================== -->
-<section class="card" id="policies">
-<span class="num">04</span>
-<h2>Policies</h2>
-<p class="sub">Simple rules so lessons run smoothly for everyone.</p>
-<div class="policy">
-<div>
-<h3 style="margin-top:0">Individual lessons</h3>
-<ul>
-<li><b>Payment:</b> after each lesson — nothing upfront.</li>
-<li><b>Booking:</b> any day of the week — message me to agree on a time.</li>
-<li><b>Rescheduling &amp; cancellation:</b> free with at least 24 hours' notice.</li>
-<li><b>Late cancellation or no-show:</b> charged in full. Once per semester I'll waive this for a genuine emergency.</li>
-<li><b>Being late:</b> the lesson still ends at the scheduled time.</li>
-<li><b>If I cancel:</b> you choose a new time or get a full refund.</li>
-</ul>
-</div>
-<div>
-<h3 style="margin-top:0">Group lessons</h3>
-<ul>
-<li><b>Payment:</b> the month is paid upfront, before its first lesson.</li>
-<li><b>Curriculum:</b> a fixed plan for the course, so everyone moves through the topics together.</li>
-<li><b>Minimum size:</b> a group starts with at least 5 students, a small group with at least 2; if it doesn't fill, full refund.</li>
-<li><b>Small group down to one student:</b> the remaining student can continue at the individual rate, or we pause until a new classmate joins.</li>
-<li><b>Missed lessons:</b> not refunded, but you get all the materials and the Moodle quiz to catch up.</li>
-<li><b>Refunds:</b> full refund before the first lesson; once the month starts it isn't refundable — you can simply not renew.</li>
-<li><b>If I cancel:</b> the lesson is rescheduled or credited to your next month.</li>
-<li><b>Attendance:</b> come with homework done. Missing 3 lessons in a row without notice may give your seat to the waitlist.</li>
-</ul>
-</div>
-</div>
-</section>
-
-<!-- ===================== REVIEWS ===================== -->
-<section class="card" id="reviews">
-<span class="num">05</span>
-<h2>What students say</h2>
-<p class="sub">Real messages from my students.</p>
-<!-- PLACEHOLDER: testimonials. Put screenshots in this folder and replace each div with:
-     <img src="review1.jpg" alt="Student review">
-     Ask the student first, and blur phone numbers, photos and surnames. -->
-<div class="reviews">
-<div class="ph-block">Testimonial screenshot 1</div>
-<div class="ph-block">Testimonial screenshot 2</div>
-<div class="ph-block">Testimonial screenshot 3</div>
-</div>
-<!-- PLACEHOLDER: Profi profile link — replace href="#" and delete the red box -->
-<p class="body" style="margin-top:14px">More reviews on my <a href="#">Profi profile</a> <span class="ph">add link</span></p>
-</section>
-
-<!-- ===================== FAQ ===================== -->
-<section class="card" id="faq">
-<span class="num">06</span>
-<h2>Frequently asked questions</h2>
-<p class="sub">Tap a question to see the answer.</p>
-<details><summary>Is the trial lesson really free?</summary><p>Yes. It's 30 minutes, with no obligation to continue. We talk about your course and goals, do a short diagnostic, and I suggest a plan.</p></details>
-<details><summary>I'm really behind. Is that okay?</summary><p>Yes. The trial lesson and the first quizzes show where the gaps are, and we start from there — even if that's material from earlier courses.</p></details>
-<details><summary>Can you help with my specific university course?</summary><p>Yes. Send me your syllabus, lecture notes or past exams and I'll build the lessons around them.</p></details>
-<details><summary>How many lessons will I need?</summary><p>I recommend 4 hours a week: full lectures plus practice. If you prefer to study the material yourself, the light plan is 2 hours a week of practice only.</p></details>
-<details><summary>Individual or group — which should I choose?</summary><p>Individual lessons are fully tailored to you and your schedule. A small group (2–4 classmates from the same course) is a good middle ground: still close attention, at a lower price. Larger groups follow a set plan at the lowest price per hour and suit students taking a standard course who can attend at a fixed time.</p></details>
-<details><summary>What do I need for the lessons?</summary><p>A laptop or tablet with Google Meet, a stable internet connection, and something to write on. Moodle works in your browser.</p></details>
-<details><summary>How do I pay?</summary><p>Usually with Kaspi Pay. International students can pay via Paysend or Payoneer. Individual lessons are paid after each lesson; group lessons and intensives are paid upfront.</p></details>
-<details><summary>Can you do my homework or take my exam for me?</summary><p>No. I'll help you understand the material well enough to do it yourself.</p></details>
-<details><summary>Do you teach high school math or SAT prep?</summary><p>No — I currently teach university-level math only.</p></details>
-</section>
-
-<!-- ===================== BOOKING (from the old Book a lesson page) ===================== -->
-<section class="card" id="book">
-<span class="num">07</span>
-<h2>Book a free trial lesson</h2>
-<p class="sub">Fill in a short form with your course, what you're struggling with and your preferred times. I'll reply within 24 hours to arrange the trial.</p>
-<a class="btn primary" id="formBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">Open the booking form →</a><span class="soon" id="formSoon">Form coming soon</span>
-<ul class="steps">
-<li><b>1</b><span>Fill in the booking form (about 2 minutes).</span></li>
-<li><b>2</b><span>I contact you to agree on a time for the free trial lesson.</span></li>
-<li><b>3</b><span>We set up a regular schedule that fits your goals.</span></li>
-</ul>
-</section>
-
-<section class="card" id="contacts">
-<span class="num">08</span>
-<h2>Contacts</h2>
-<p class="sub">Questions before booking? Message me directly.</p>
-<div class="contacts" id="contactList"></div>
-<p class="note" id="replyNote"></p>
-</section>
-
-<section class="card" id="hours">
-<span class="num">09</span>
-<h2>Regular hours</h2>
-<div class="tzswitch" id="tzSwitch" role="group" aria-label="Show times in"></div>
-<p class="sub" id="tzLine"></p>
-<table><tbody id="hoursTable"></tbody></table>
-<p class="note" id="hoursNote"></p>
-</section>
-</main>
-
-<footer><a href="../">Home</a> · <a href="../visualizations/">Visualizations</a> · <a href="../self-study/">Self-Study</a> · <a href="/blog/">Blog</a> · SigmaTau</footer>
-
-<script>
-/* ================= TUTORING SETTINGS — edit here =================
-   formUrl:   link to your Google Form, e.g. "https://forms.gle/xxxx"
-   telegram:  username without @, e.g. "sigmatau_math"
-   whatsapp:  number with country code, digits only, e.g. "77001234567"
-   email:     e.g. "hello@example.com"
-   hours:     list of time slots per day, e.g. Mon: ["16:00–18:00", "19:00–21:00"]
-   ================================================================== */
-const SETTINGS = {
-  formUrl:  "",                        // PLACEHOLDER: your booking form link
-  telegram: "temirkhanS",
-  whatsapp: "77067410922",
-  email:    "temirkhan.smagulov@gmail.com",
-  replyNote: "I usually reply within 24 hours.",
-  // Hours below are in Astana time. Visitors can switch the table to these cities (first one is shown by default).
-  // tz = the city's official time-zone name; Astana is the base and needs none.
-  zones: [
-    { label: "Astana", phrase: "Astana time", tz: null },
-    { label: "Moscow", phrase: "Moscow time", tz: "Europe/Moscow" },
-    { label: "London", phrase: "London time", tz: "Europe/London" },
-  ],
-  tzText: (phrase, off) => "Times shown in " + phrase + (off ? " (" + off + ")" : "") + ".",
-  noLessons: "No lessons",
-  hours: {
-    Monday: ["18:00–22:00"],
-    Tuesday: ["18:00–22:00"],
-    Wednesday: ["18:00–22:00"],
-    Thursday: ["18:00–22:00"],
-    Friday: ["18:00–22:00"],
-    Saturday: ["18:00–22:00"],
-    Sunday: ["09:00–13:00", "18:00–22:00"],
-  },
-  hoursNote: ""                        // e.g. "Other times possible by arrangement."
-};
-/* ================================================================ */
-{
-  const $ = id => document.getElementById(id);
-  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-
-  // 1. Booking form
-  if (SETTINGS.formUrl) { const b = $("formBtn"); b.href = SETTINGS.formUrl; b.removeAttribute("aria-disabled"); $("formSoon").remove(); }
-
-  // "77067410922" → "+7 706 741 09 22" (Kazakhstan format); other numbers are shown as "+digits"
-  const fmtPhone = n => { const d = n.replace(/\D/g, ""); const m = d.match(/^7(\d{3})(\d{3})(\d{2})(\d{2})$/); return m ? `+7 ${m[1]} ${m[2]} ${m[3]} ${m[4]}` : "+" + d; };
-  // 2. Contacts
-  const items = [
-    ["Telegram", "T", SETTINGS.telegram && "https://t.me/" + SETTINGS.telegram.replace(/^@/, ""), SETTINGS.telegram && "@" + SETTINGS.telegram.replace(/^@/, "")],
-    ["WhatsApp", "W", SETTINGS.whatsapp && "https://wa.me/" + SETTINGS.whatsapp.replace(/\D/g, ""), SETTINGS.whatsapp && fmtPhone(SETTINGS.whatsapp)],
-    ["Email", "@", SETTINGS.email && "mailto:" + SETTINGS.email, SETTINGS.email]
-  ];
-  for (const [name, icon, href, value] of items) {
-    const box = el(href ? "a" : "div", "contact" + (href ? "" : " empty") + (name === "Email" ? " email" : ""));
-    if (href) { box.href = href; if (!href.startsWith("mailto:")) { box.target = "_blank"; box.rel = "noopener"; } }
-    box.append(el("span", "ic", icon));
-    const v = el("span", "v", value || "Coming soon");
-    if (value && value.includes("@") && !value.startsWith("@")) {   // email: allow a line break only after the "@"
-      const [u, d] = value.split("@"); v.textContent = u + "@"; v.append(document.createElement("wbr"), d);
-    }
-    const t = el("div"); t.append(el("small", null, name), v); box.append(t);
-    $("contactList").append(box);
-  }
-  if (SETTINGS.replyNote) $("replyNote").textContent = SETTINGS.replyNote; else $("replyNote").remove();
-
-  // 3. Regular hours — hours are entered in Astana time (UTC+5) and converted for the chosen city.
-  // London's offset changes with summer time, so it is worked out for the coming week, not fixed.
-  const DAYS = Object.keys(SETTINGS.hours);            // Monday … Sunday, in the page's language
-  const any = Object.values(SETTINGS.hours).some(s => s.length);
-  const BASE = 5;                                      // Astana = UTC+5
-  const pad = n => String(n).padStart(2, "0");
-  // UTC date of the next occurrence of weekday i (0 = Monday) at hh:mm Astana time
-  function astanaToUTC(i, hhmm) {
-    const [h, m] = hhmm.split(":").map(Number);
-    const nowA = new Date(Date.now() + BASE * 3600e3);  // "now" as seen in Astana, read with UTC getters
-    const todayIdx = (nowA.getUTCDay() + 6) % 7;
-    const d = new Date(Date.UTC(nowA.getUTCFullYear(), nowA.getUTCMonth(), nowA.getUTCDate() + ((i - todayIdx + 7) % 7), h - BASE, m));
-    return d;
-  }
-  // weekday index (0 = Monday) and "HH:MM" of a UTC date in a time zone (null tz = Astana)
-  function inZone(date, tz) {
-    if (!tz) { const a = new Date(date.getTime() + BASE * 3600e3); return { day: (a.getUTCDay() + 6) % 7, time: pad(a.getUTCHours()) + ":" + pad(a.getUTCMinutes()) }; }
-    const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: tz, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(date).map(x => [x.type, x.value]));
-    return { day: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(p.weekday), time: p.hour + ":" + p.minute };
-  }
-  function offsetLabel(tz) {
-    if (!tz) return "UTC+" + BASE;
-    try {
-      const n = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "shortOffset" }).formatToParts(new Date()).find(x => x.type === "timeZoneName").value;
-      return n === "GMT" ? "UTC+0" : n.replace("GMT", "UTC");
-    } catch (_) { return ""; }
-  }
-  function render(zone) {
-    const off = offsetLabel(zone.tz);
-    $("tzLine").textContent = SETTINGS.tzText(zone.phrase, off);
-    const buckets = DAYS.map(() => []);
-    DAYS.forEach((day, i) => SETTINGS.hours[day].forEach(slot => {
-      const [a, b] = slot.split(/[–-]/).map(s => s.trim());
-      const s = inZone(astanaToUTC(i, a), zone.tz), e = inZone(astanaToUTC(i, b), zone.tz);
-      buckets[s.day].push(s.time + "–" + e.time);
-    }));
-    const tb = $("hoursTable"); tb.textContent = "";
-    DAYS.forEach((day, i) => {
-      const slots = buckets[i].sort();
-      const tr = el("tr"); tr.append(el("th", null, day));
-      const td = el("td", slots.length ? null : "off");
-      if (slots.length) slots.forEach(s => td.append(el("span", "slot", s))); else td.textContent = any ? SETTINGS.noLessons : "—";
-      tr.append(td); tb.append(tr);
-    });
-  }
-  const sw = $("tzSwitch");
-  SETTINGS.zones.forEach((z, k) => {
-    const b = el("button", "tzbtn" + (k ? "" : " on"), z.label); b.type = "button";
-    b.setAttribute("aria-pressed", k ? "false" : "true");
-    b.addEventListener("click", () => { sw.querySelectorAll(".tzbtn").forEach(x => { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); }); b.classList.add("on"); b.setAttribute("aria-pressed", "true"); render(z); });
-    sw.append(b);
-  });
-  render(SETTINGS.zones[0]);
-  $("hoursNote").textContent = SETTINGS.hoursNote || (any ? "" : "Hours coming soon.");
-}
-</script>
-<script src="../back.js"></script>
+</div></main>
+<footer><div class="in"><a href="/">Temirkhan Smagulov: portfolio</a></div></footer>
+<script src="/back.js"></script>
 </body>
 </html>

@@ -1,13 +1,13 @@
 /* SigmaTau · "← Back" button: goes one level UP the site's folder tree (not browser history).
    Include once, at the end of <body>, on every page except the home page:
-     <script src="../back.js"></script>      (path to this file, relative to the page)
+     <script src="/back.js"></script>
 
    How "up" is found, from the page's own address (query and #hash are ignored):
-     /visualizations/calculus/tangent-line.html  → parent folder /visualizations/calculus/
-     /visualizations/                            → /
+     /tutoring/visualizations/calculus/tangent-line.html  → parent folder /tutoring/visualizations/calculus/
+     /tutoring/visualizations/                            → /tutoring/
      /tutoring/                                  → /
-   If the parent folder has no page of its own (e.g. /visualizations/calculus/), Back goes one
-   more level up and opens that folder's section there: /visualizations/#calculus.
+   If the parent folder has no page of its own (e.g. /tutoring/visualizations/calculus/), Back goes one
+   more level up and opens that folder's section there: /tutoring/visualizations/#calculus.
    This is checked live, so new folders and pages need no settings.
    To send Back somewhere else (e.g. a language version in a subfolder), put in the page's <head>:
      <meta name="st-back" content="/">            (the address Back should open) */

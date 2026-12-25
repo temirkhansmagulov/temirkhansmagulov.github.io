@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found</title>
+<script>
+/* Sends old addresses (before tutoring moved under /tutoring/) to the new ones.
+   Pages have their own redirect files; this one also covers the old PDF links. */
+(function () {
+  var p = location.pathname, n = p
+    .replace(/^\/(self-study|blog)\/ru\//, "/ru/tutoring/$1/")
+    .replace(/^\/(visualizations|self-study|blog)\//, "/tutoring/$1/");
+  if (n !== p) location.replace(n + location.search + location.hash);
+})();
+</script>
+<link rel="stylesheet" href="/portfolio.css">
+</head>
+<body><main class="wrap" style="padding-block:18vh">
+<h1>This page doesn't exist</h1>
+<p class="intro">The address may be mistyped, or the page was removed.</p>
+<p><a href="/">Portfolio</a> &nbsp; <a href="/tutoring/">Tutoring</a></p>
+</main></body>
+</html>
